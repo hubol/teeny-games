@@ -1,8 +1,9 @@
-import { Graphics, Sprite } from "pixi.js";
+import { Graphics, Sprite, Texture } from "pixi.js";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { vnew } from "../../lib/math/vector-type";
 import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { renderer } from "../current-pixi-renderer";
+import { PhotoboothFs } from "../fs/photobooth-fs";
 import { Key, scene } from "../globals";
 
 export function scnMain() {
@@ -28,7 +29,8 @@ export function scnMain() {
                 .masked(cameraMaskObj)
                 .step(() => {
                     if (Key.justWentDown("Space")) {
-                        console.log(TextureProcessing.toDataUrl(tx, "image/jpeg", 0.8));
+                        const dataUrl = TextureProcessing.toDataUrl(tx, "image/jpeg", 0.8);
+                        PhotoboothFs.writePhoto({ dataUrl, theme: 0 });
                     }
                 });
 
