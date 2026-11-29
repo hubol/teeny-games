@@ -1,6 +1,7 @@
 import { settings } from "pixi.js";
 import { setCurrentPixiRenderer } from "./igua/current-pixi-renderer";
 import { loadLaunchAssets } from "./igua/launch/load-launch-assets";
+import { PhotoboothDisplay } from "./igua/launch/photobooth-display";
 import { showLoadingScreen } from "./igua/launch/show-loading-screen";
 import { integralUpscaleCanvas } from "./lib/browser/integral-upscale-canvas";
 import { Environment } from "./lib/environment";
@@ -19,9 +20,12 @@ if (Environment.isDev) {
 async function initialize() {
     try {
         settings.ROUND_PIXELS = true;
+
+        const [width, height] = PhotoboothDisplay.mode === "capture" ? [1920, 1080] : [1080, 1920];
+
         const renderer = createPixiRenderer({
-            width: 1920,
-            height: 1080,
+            width,
+            height,
             eventFeatures: { click: false, globalMove: false, move: false, wheel: false },
             eventMode: "none",
         });

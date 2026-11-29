@@ -2,7 +2,7 @@ import { Environment } from "../../lib/environment";
 import { SceneLibrary } from "../core/scene/scene-library";
 import { DevGameStartConfig } from "../dev/dev-game-start-config";
 import { sceneStack, startAnimator } from "../globals";
-import { IcmUrl } from "../utils/icm-url";
+import { PhotoboothDisplay } from "./photobooth-display";
 
 export function startGame() {
     const config = getConfig();
@@ -16,7 +16,7 @@ function getConfig(): GameStartConfig {
 
     if (devConfig === null) {
         return {
-            sceneName: IcmUrl.screenIndex === 0 ? "scnMain" : "scnShowcase",
+            sceneName: PhotoboothDisplay.mode === "capture" ? "scnMain" : "scnShowcase",
         };
     }
 
