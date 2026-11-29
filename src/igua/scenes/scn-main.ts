@@ -2,9 +2,11 @@ import { Graphics, Sprite, Texture } from "pixi.js";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { vnew } from "../../lib/math/vector-type";
 import { TextureProcessing } from "../../lib/pixi/texture-processing";
+import { ZIndex } from "../core/scene/z-index";
 import { renderer } from "../current-pixi-renderer";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 import { Key, scene } from "../globals";
+import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
 
 export function scnMain() {
     const centerPosition = vnew(renderer.width / 2, renderer.height / 2);
@@ -27,6 +29,7 @@ export function scnMain() {
                 .anchored(0.5, 0.5)
                 .scaled(scale, scale)
                 .masked(cameraMaskObj)
+                .zIndexed(-100)
                 .step(() => {
                     if (Key.justWentDown("Space")) {
                         const dataUrl = TextureProcessing.toDataUrl(tx, "image/jpeg", 0.8);
@@ -48,4 +51,8 @@ export function scnMain() {
                 }
             }
         });
+
+    objZooMonkey()
+        .at(100, 100)
+        .show();
 }
