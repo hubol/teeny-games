@@ -53,6 +53,10 @@ export function scnMain() {
         });
 
     objZooMonkey()
-        .at(100, 100)
+        .at(-50, -50)
+        .show();
+
+    objZooMonkey()
+        .at(100, 0)
         .show();
 }

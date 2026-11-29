@@ -1,5 +1,6 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../../assets/textures";
+import { blendColor } from "../../../lib/color/blend-color";
 import { Rng } from "../../../lib/math/rng";
 import { container } from "../../../lib/pixi/container";
 import { scene } from "../../globals";
@@ -20,6 +21,8 @@ export function objZooMonkey() {
     const t = Rng.float(6.28);
 
     return container(
+        Sprite.from(txStick)
+            .tinted(blendColor(0x43743a, 0x8a9626, Rng.float())),
         Sprite.from(txTailEnd),
         torsoObj
             .step(self => self.y = (Math.sin(scene.ticker.ticks / 15 * f + t) + 1) * 50),
