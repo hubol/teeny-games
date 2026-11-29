@@ -1,11 +1,14 @@
-import { Graphics, Sprite, Texture } from "pixi.js";
+import { AlphaFilter, Graphics, Sprite, SpriteMaskFilter, Texture } from "pixi.js";
+import { Tx } from "../../assets/textures";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { vnew } from "../../lib/math/vector-type";
+import { container } from "../../lib/pixi/container";
 import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { ZIndex } from "../core/scene/z-index";
 import { renderer } from "../current-pixi-renderer";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 import { Key, scene } from "../globals";
+import { mxnFxBoilDisplacement } from "../mixins/fx/mxn-fx-boil-displacement";
 import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
 
 export function scnMain() {
@@ -47,16 +50,25 @@ export function scnMain() {
                 }
                 else {
                     const width = scale * tx.width;
-                    obj.drawRoundedRect(-width / 2, -height / 2, width, height, 150);
+                    obj.drawRoundedRect(-width / 2, -height / 2, width, height, 50);
                 }
             }
         });
 
-    objZooMonkey()
-        .at(-50, -50)
+    const zooObj = container()
         .show();
 
-    objZooMonkey()
-        .at(100, 0)
-        .show();
+    objZooMonkey(0xb0b0b0, 50)
+        .at(1400, 20)
+        .show(zooObj);
+
+    objZooMonkey(0xffffff, 100)
+        .at(1600, 0)
+        .show(zooObj);
+
+    Sprite.from(Tx.Zoo.Title)
+        .anchored(0.5, 1)
+        .at(renderer.width / 2, renderer.height - 20)
+        .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 })
+        .show(zooObj);
 }
