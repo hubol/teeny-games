@@ -1,6 +1,6 @@
 import { BaseTexture, IBaseTextureOptions, Rectangle, RenderTexture, Texture } from "pixi.js";
 import { Boundaries } from "../math/boundaries";
-import { Integer } from "../math/number-alias-types";
+import { Integer, Unit } from "../math/number-alias-types";
 import { VectorSimple, vnew } from "../math/vector-type";
 import { Empty } from "../types/empty";
 
@@ -122,11 +122,15 @@ export namespace TextureProcessing {
         return texture[TextureCacheKey_OpaquePixelsBoundaries] = maximums;
     }
 
-    export function toImageData(texture: Texture) {
+    function ensureCanvas() {
         if (!canvas) {
             canvas = document.createElement("canvas");
             context = canvas.getContext("2d", { willReadFrequently: true })!;
         }
+    }
+
+    function drawTextureToCanvas(texture: Texture) {
+        ensureCanvas();
 
         if (texture instanceof RenderTexture) {
             throw new Error("textureToRgbaArray does not support RenderTexture");
@@ -134,7 +138,7 @@ export namespace TextureProcessing {
 
         // @ts-expect-error
         const image: ImageBitmap | undefined = texture.baseTexture?.resource?.source;
-        if (!image || !(image instanceof ImageBitmap)) {
+        if (!(image instanceof HTMLVideoElement || image instanceof ImageBitmap)) {
             throw { message: `Could not convert texture to rgba array!`, texture };
         }
 
@@ -147,8 +151,20 @@ export namespace TextureProcessing {
         const dx = -texture.frame.x;
         const dy = -texture.frame.y;
         context.drawImage(image, dx, dy);
+    }
+
+    export function toImageData(texture: Texture) {
+        const w = texture.width;
+        const h = texture.height;
+
+        drawTextureToCanvas(texture);
 
         return context.getImageData(0, 0, w, h);
+    }
+
+    export function toDataUrl(texture: Texture, type: "image/png" | "image/jpeg", quality: Unit) {
+        drawTextureToCanvas(texture);
+        return canvas.toDataURL(type, quality);
     }
 
     export function toRgbaArray(texture: Texture) {

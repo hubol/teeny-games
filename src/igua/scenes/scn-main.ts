@@ -1,8 +1,9 @@
 import { Graphics, Sprite } from "pixi.js";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { vnew } from "../../lib/math/vector-type";
+import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { renderer } from "../current-pixi-renderer";
-import { scene } from "../globals";
+import { Key, scene } from "../globals";
 
 export function scnMain() {
     const centerPosition = vnew(renderer.width / 2, renderer.height / 2);
@@ -24,7 +25,12 @@ export function scnMain() {
                 .at(centerPosition)
                 .anchored(0.5, 0.5)
                 .scaled(scale, scale)
-                .masked(cameraMaskObj);
+                .masked(cameraMaskObj)
+                .step(() => {
+                    if (Key.justWentDown("Space")) {
+                        console.log(TextureProcessing.toDataUrl(tx, "image/jpeg", 0.8));
+                    }
+                });
 
             opaqueMediaObj.show();
 
