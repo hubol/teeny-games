@@ -2,7 +2,7 @@ name: Build and deploy on push
 on:
   push:
     branches:
-     - microscope
+     - doesnt-exist-yet-9999999
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -47,11 +47,12 @@ jobs:
       - uses: hubol/electric-lizard@icm-16
         with:
           src-artifact: build
-          app-id: clayperson.microscope
-          product-name: Pete's Microscope
-          icon-base64: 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
+          app-id: clayperson.z-photobooth
+          product-name: Z Photobooth
+          icon-base64: TODO
           dst-artifact: build-win
           platform: win
+          screens-count: 2
   
   deploy-itch:
     needs: [build, build-win]
@@ -63,8 +64,8 @@ jobs:
       - run: unzip archive.zip
       - run: chmod +x butler
       - uses: actions/download-artifact@v4
-      - run: ./butler push "build" clayperson/petes-microscope:html5
-      - run: ./butler push "build-win" clayperson/petes-microscope:win
+      - run: ./butler push "build" clayperson/z-photobooth:html5
+      - run: ./butler push "build-win" clayperson/z-photobooth:win
   
   cleanup:
     needs: [ deploy-itch ]
