@@ -1,25 +1,73 @@
-import { BaseTexture, SCALE_MODES, Sprite } from "pixi.js";
+import { BaseTexture, DisplayObject, Graphics, SCALE_MODES, Sprite, Texture } from "pixi.js";
 import { container } from "../../lib/pixi/container";
+import { DataTheme } from "../data/data-theme";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 
-const f = 0.95;
+const f = 0.9;
 
-export function objFigurePhoto(data: PhotoboothFs.Photo) {
-    const baseTexture = new BaseTexture(data.dataUrl, { scaleMode: SCALE_MODES.LINEAR });
+export function objFigurePhoto(args: objFigurePhoto.Args) {
     const api = {
-        data,
+        data: args.kind === "fs" ? args.data : null,
     };
-    return container()
+
+    const themeId = args.kind === "fs" ? args.data.theme : args.theme;
+    const theme = DataTheme.getById(themeId);
+
+    const maskObj = new Graphics().beginFill(0xff0000).drawRect(0, 0, 1920, 1080);
+
+    return container(...theme.frame(), maskObj)
+        .autoSorted()
+        .masked(maskObj)
         .coro(function* (self) {
-            yield () => baseTexture.valid;
-            const scale = (1080 / baseTexture.width) * f;
-            const sprite = Sprite.from(baseTexture)
-                .scaled(scale, scale)
+            const texture = yield* coroPrepareTexture(self, args);
+            const scale = (1920 / texture.width) * f;
+
+            const width = texture.width * scale;
+            const height = texture.height * scale;
+
+            const maskObj = new Graphics()
+                .beginFill(0xff0000)
+                .drawRoundedRect(-width / 2, -height / 2, width, height, 50)
+                .at(960, 540)
+                .show(self);
+
+            const sprite = Sprite.from(texture)
+                .scaled(-scale, scale)
                 .anchored(0.5, 0.5)
-                .at(540, 306)
+                .at(960, 540)
+                .zIndexed(-1)
+                .masked(maskObj)
                 .show(self);
         })
         .merge({ objFigurePhoto: api })
-        .on("destroyed", () => setTimeout(() => baseTexture.destroy(), 1000))
         .track(objFigurePhoto);
+}
+
+function* coroPrepareTexture(self: DisplayObject, args: objFigurePhoto.Args) {
+    if (args.kind === "fs") {
+        const baseTexture = new BaseTexture(args.data.dataUrl, { scaleMode: SCALE_MODES.LINEAR });
+        yield () => baseTexture.valid;
+        self.on("destroyed", () => setTimeout(() => baseTexture.destroy(), 1000));
+        return baseTexture;
+    }
+
+    yield () => args.textureRef.texture?.valid ?? false;
+    return args.textureRef.texture!;
+}
+
+export namespace objFigurePhoto {
+    export type Args = Args.FromCapture | Args.FromFs;
+
+    export namespace Args {
+        export interface FromFs {
+            kind: "fs";
+            data: PhotoboothFs.Photo;
+        }
+
+        export interface FromCapture {
+            kind: "capture";
+            textureRef: { texture: null | Texture };
+            theme: DataTheme.Id;
+        }
+    }
 }

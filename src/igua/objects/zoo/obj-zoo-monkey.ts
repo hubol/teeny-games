@@ -44,7 +44,7 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
                 if (torsoObj.y <= 0) {
                     return;
                 }
-                self.beginFill(0x965D21).drawRect(139, 97, 17, torsoObj.y);
+                self.beginFill(0x965D21).drawRect(139, 97, 17, torsoObj.y + 2);
             }),
     );
 }

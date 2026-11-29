@@ -1,6 +1,7 @@
 import { StorageEntry } from "../../lib/browser/storage-entry";
 import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { Integer } from "../../lib/math/number-alias-types";
+import { DataTheme } from "../data/data-theme";
 
 const photosStorage = new StorageEntry.Local<Array<PhotoboothFs.Photo>>("z_photobooth.photos");
 const writeCountStorage = new StorageEntry.Local<Integer>("z_photobooth.write_count");
@@ -27,6 +28,6 @@ export const PhotoboothFs = {
 export namespace PhotoboothFs {
     export interface Photo {
         dataUrl: string;
-        theme: 0;
+        theme: DataTheme.Id;
     }
 }
