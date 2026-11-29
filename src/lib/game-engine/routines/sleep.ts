@@ -1,7 +1,7 @@
 export function sleep(ms: number) {
     // TODO Fixed FPS
     // 60frames / 1000ms
-    ms *= 0.06;
+    ms *= 0.03;
     return () => --ms <= 0;
 }
 

@@ -45,7 +45,7 @@ function toFn<T>(object: T, key: keyof PropertiesLike<T, number>, round: boolean
                 }
                 currentTick++;
                 // TODO Fixed FPS
-                const currentMs = (currentTick * 1000) / 60;
+                const currentMs = (currentTick * 1000) / 30;
                 let factor = Math.min(currentMs / ms, 1);
 
                 if (factorFn) {
@@ -102,7 +102,7 @@ function colorToFn<T>(object: T, key: keyof PropertiesLike<T, ColorSource>, fact
                 }
                 currentTick++;
                 // TODO Fixed FPS
-                const currentMs = (currentTick * 1000) / 60;
+                const currentMs = (currentTick * 1000) / 30;
                 let factor = Math.min(currentMs / ms, 1);
 
                 if (factorFn) {
@@ -194,7 +194,7 @@ function vectorToFn<T>(
                 }
                 currentTick++;
                 // TODO Fixed FPS
-                const currentMs = (currentTick * 1000) / 60;
+                const currentMs = (currentTick * 1000) / 30;
                 let factor = Math.min(currentMs / ms, 1);
 
                 if (factorFn) {

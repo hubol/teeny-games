@@ -22,7 +22,7 @@ export function prepareGameEngine(renderer: PixiRenderer) {
         gameLoopForced = true;
     }
 
-    const animator = new Animator(60);
+    const animator = new Animator(30);
 
     setIguaGlobals(rootStage, keyListener, forceGameLoop, animator.start.bind(animator));
     keyListener.start();
