@@ -3,6 +3,8 @@ dist/
 public/**/*
 !public/index.html
 !public/index.css
+!public/dev.html
+!public/dev.css
 
 node_modules/
 
