@@ -10,6 +10,7 @@ import { scene } from "../globals";
 import { mxnFxBoilDisplacement } from "../mixins/fx/mxn-fx-boil-displacement";
 import { objZooGiraffe } from "../objects/zoo/obj-zoo-giraffe";
 import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
+import { objZooSun } from "../objects/zoo/obj-zoo-sun";
 
 export function frameZoo() {
     const terrainTint = 0x1FD3A3;
@@ -77,6 +78,8 @@ export function frameZoo() {
             .anchored(0.5, 1)
             .at(1920 / 2, 1080 - 28)
             .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 }),
+        objZooSun()
+            .at(30, 30),
         // Sprite.from(Tx.Zoo.Clouds)
         //     .anchored(0.5, 0.5)
         //     .scaled(3, 3)
