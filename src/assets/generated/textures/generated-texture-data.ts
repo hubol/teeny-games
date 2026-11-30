@@ -46,7 +46,7 @@ function txs<T>(tx: (data: TxData) => T) {
       GiraffeWalk0: tx({ id: "Zoo.GiraffeWalk0", atlas: 0, x: 2946, y: 1025, width: 496, height: 1002 }),
       Giraffe: tx({ id: "Zoo.Giraffe", atlas: 0, x: 0, y: 0, width: 1984, height: 1002 }),
       Grass: tx({ id: "Zoo.Grass", atlas: 0, x: 3944, y: 1025, width: 98, height: 188 }),
-      Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1346, width: 1750, height: 286 }),
+      Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1346, width: 1750, height: 360 }),
       Terrain: tx({ id: "Zoo.Terrain", atlas: 0, x: 0, y: 1003, width: 1920, height: 342 }),
       Title: tx({ id: "Zoo.Title", atlas: 0, x: 3443, y: 1025, width: 500, height: 200 }),
     },

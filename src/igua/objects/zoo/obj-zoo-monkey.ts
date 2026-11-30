@@ -11,10 +11,10 @@ const [txTailEnd, txTorso, txStick, txNoggin, txFace] = Tx.Zoo.Monkey.split({ wi
 
 export function objZooMonkey(tint: RgbInt, maxStretch: number) {
     const torsoObj = container(
-        Sprite.from(txTorso)
-            .tinted(tint),
         Sprite.from(txNoggin)
             .mixin(mxnFxBoilSine, "position", 5)
+            .tinted(tint),
+        Sprite.from(txTorso)
             .tinted(tint),
         Sprite.from(txFace)
             .mixin(mxnFxBoilSine, "position", 16),
@@ -44,7 +44,7 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
                 if (torsoObj.y <= 0) {
                     return;
                 }
-                self.beginFill(0x965D21).drawRect(139, 97, 17, torsoObj.y + 2);
+                self.beginFill(0xAF4521).drawRect(139, 97, 17, torsoObj.y + 2);
             }),
     );
 }
