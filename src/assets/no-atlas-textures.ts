@@ -19,6 +19,9 @@ async function createNoAtlasTx(tx: typeof Tx) {
         Fx: {
             Displacement: await repeat(tx.Fx.Displacement),
         },
+        Zoo: {
+            Clouds: await repeat(tx.Zoo.Clouds),
+        },
     };
 }
 

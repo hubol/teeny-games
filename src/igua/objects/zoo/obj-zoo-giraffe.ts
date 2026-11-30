@@ -34,7 +34,7 @@ export function objZooGiraffe() {
             .coro(function* (self) {
                 while (true) {
                     yield sleep(Rng.int(500, 1000));
-                    yield interp(self, "angle").factor(factor.sine).to(Rng.int(-40, 5)).over(Rng.int(500, 1000));
+                    yield interp(self, "angle").factor(factor.sine).to(Rng.int(-40, 5)).over(Rng.int(1000, 2000));
                 }
             }),
     )

@@ -1,4 +1,5 @@
-import { Graphics, Sprite } from "pixi.js";
+import { Graphics, Sprite, TilingSprite } from "pixi.js";
+import { NoAtlasTx } from "../../assets/no-atlas-textures";
 import { Tx } from "../../assets/textures";
 import { blendColor } from "../../lib/color/blend-color";
 import { factor, interp, interpv } from "../../lib/game-engine/routines/interp";
@@ -11,13 +12,25 @@ import { objZooGiraffe } from "../objects/zoo/obj-zoo-giraffe";
 import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
 
 export function frameZoo() {
+    const terrainTint = blendColor(0x174613, 0x407727, Rng.float());
     return [
         container(
             new Graphics()
                 .beginFill(0x4978b6)
                 .drawRect(0, 0, 1920, 1080),
+            new TilingSprite(NoAtlasTx.Zoo.Clouds, 1920, 256)
+                .at(0, 96)
+                .scaled(2, 1)
+                .step(self => self.tilePosition.x += 0.5),
+            new TilingSprite(NoAtlasTx.Zoo.Clouds, 1920, 256)
+                .at(0, 512)
+                .coro(function* (self) {
+                    self.alpha = 0.5;
+                    self.tilePosition.x += 512;
+                    self.step(self => self.tilePosition.x += 0.6);
+                }),
             Sprite.from(Tx.Zoo.Terrain)
-                .tinted(blendColor(0x174613, 0x407727, Rng.float()))
+                .tinted(terrainTint)
                 .anchored(0, 1)
                 .at(0, 1080),
         )
@@ -29,7 +42,7 @@ export function frameZoo() {
         objZooGiraffe()
             .at(-10, 1180)
             .angled(10)
-            .step(self => self.y = 1280 + Math.sin(scene.ticker.ticks / 15) * 20),
+            .step(self => self.y = 1280 + Math.sin(scene.ticker.ticks / 25) * 10),
         // .coro(function* (self) {
         //     while (true) {
         //         yield interpv(self).to(400, 1280).over(3000);
@@ -42,9 +55,35 @@ export function frameZoo() {
         //         yield sleep(1000);
         //     }
         // }),
+        Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .at(550, 1050)
+            .tinted(terrainTint),
+        Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .at(450, 1090)
+            .tinted(terrainTint),
+        Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .at(1350, 1050)
+            .tinted(terrainTint),
+        Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .at(1650, 1090)
+            .tinted(terrainTint),
+        Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .at(40, 1090)
+            .scaled(-1, 1)
+            .tinted(terrainTint),
         Sprite.from(Tx.Zoo.Title)
             .anchored(0.5, 1)
-            .at(1920 / 2, 1080 - 20)
+            .at(1920 / 2, 1080 - 28)
             .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 }),
+        // Sprite.from(Tx.Zoo.Clouds)
+        //     .anchored(0.5, 0.5)
+        //     .scaled(3, 3)
+        //     .at(960, 1080)
+        //     .step(self => self.angle += 1),
     ];
 }
