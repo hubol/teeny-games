@@ -60,15 +60,15 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
             .lineTo(290 + 230, 10 - 96),
         objMonkeySprite("stick")
             .tinted(stickTint),
-        objIndexedSprite(txsMonkeyLeaves)
-            .coro(function* (self) {
-                while (true) {
-                    self.textureIndex = Rng.int(txsMonkeyLeaves.length);
-                    yield sleep(Rng.int(500, 1000));
-                }
-            })
-            .at(-90, 0)
-            .tinted(AdjustColor.pixi(stickTint).saturate(0.2).lighten(0.2).toPixi()),
+        // objIndexedSprite(txsMonkeyLeaves)
+        //     .coro(function* (self) {
+        //         while (true) {
+        //             self.textureIndex = Rng.int(txsMonkeyLeaves.length);
+        //             yield sleep(Rng.int(500, 1000));
+        //         }
+        //     })
+        //     .at(-90, 0)
+        //     .tinted(AdjustColor.pixi(stickTint).saturate(0.2).lighten(0.2).toPixi()),
         objMonkeySprite("tailEnd")
             .tinted(tint),
         torsoObj
