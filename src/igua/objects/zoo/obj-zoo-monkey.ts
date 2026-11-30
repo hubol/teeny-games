@@ -52,14 +52,11 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
 
     const stickTint = tint === 0xffffff ? 0x68D190 : 0x40AD8C;
     return container(
-        new Graphics()
-            .lineStyle(18, stickTint)
-            .moveTo(89, 47)
-            .lineTo(89 - 256 * 1.3, 47 - 60 * 1.3)
-            .moveTo(285, 10)
-            .lineTo(290 + 230, 10 - 96),
-        objMonkeySprite("stick")
-            .tinted(stickTint),
+        Sprite.from(Tx.Zoo.MonkeyVines)
+            .tinted(stickTint)
+            .at(-30, -129),
+        // objMonkeySprite("stick")
+        //     .tinted(stickTint),
         // objIndexedSprite(txsMonkeyLeaves)
         //     .coro(function* (self) {
         //         while (true) {

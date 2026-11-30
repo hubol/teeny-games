@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 29 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 30 }];
 
 interface TxData {
   id: string;
@@ -15,28 +15,28 @@ function txs<T>(tx: (data: TxData) => T) {
   return {
     Cell: {
       Human: {
-        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 3802, y: 254, width: 152, height: 38 }),
-        Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 4070, y: 427, width: 26, height: 24 }),
-        Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 4076, y: 382, width: 18, height: 26 }),
-        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 4018, y: 0, width: 42, height: 40 }),
+        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 1751, y: 1591, width: 152, height: 38 }),
+        Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 4063, y: 0, width: 26, height: 24 }),
+        Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 4018, y: 25, width: 18, height: 26 }),
+        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 4053, y: 184, width: 42, height: 40 }),
       },
     },
     Font: {
-      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 3967, y: 373, width: 128, height: 8 }),
-      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 3802, y: 184, width: 160, height: 34 }),
-      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 3802, y: 219, width: 160, height: 34 }),
-      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 3967, y: 427, width: 102, height: 24 }),
+      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 1751, y: 1630, width: 128, height: 8 }),
+      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 1751, y: 1521, width: 160, height: 34 }),
+      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 1751, y: 1556, width: 160, height: 34 }),
+      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 1880, y: 1630, width: 102, height: 24 }),
       GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 3806, y: 55, width: 256, height: 128 }),
-      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 3658, y: 305, width: 308, height: 208 }),
+      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 3732, y: 370, width: 308, height: 208 }),
     },
     Fx: {
-      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 3337, y: 370, width: 256, height: 256 }),
-      Sparkle64Px: tx({ id: "Fx.Sparkle64Px", atlas: 0, x: 3337, y: 305, width: 320, height: 64 }),
+      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 3337, y: 482, width: 256, height: 256 }),
+      Sparkle64Px: tx({ id: "Fx.Sparkle64Px", atlas: 0, x: 3732, y: 305, width: 320, height: 64 }),
     },
     Overlay: {
       FovInner: tx({ id: "Overlay.FovInner", atlas: 0, x: 0, y: 2068, width: 1024, height: 1024 }),
       Fov: tx({ id: "Overlay.Fov", atlas: 0, x: 1025, y: 2068, width: 1024, height: 1024 }),
-      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 3967, y: 382, width: 108, height: 44 }),
+      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 3802, y: 184, width: 108, height: 44 }),
     },
     Showcase: {
       Film: tx({ id: "Showcase.Film", atlas: 0, x: 1985, y: 0, width: 1080, height: 1920 }),
@@ -49,9 +49,10 @@ function txs<T>(tx: (data: TxData) => T) {
       Clouds: tx({ id: "Zoo.Clouds", atlas: 0, x: 3066, y: 1081, width: 1024, height: 256 }),
       GiraffeWalk0: tx({ id: "Zoo.GiraffeWalk0", atlas: 0, x: 0, y: 3093, width: 496, height: 1002 }),
       Giraffe: tx({ id: "Zoo.Giraffe", atlas: 0, x: 0, y: 0, width: 1984, height: 1002 }),
-      Grass: tx({ id: "Zoo.Grass", atlas: 0, x: 3967, y: 184, width: 98, height: 188 }),
+      Grass: tx({ id: "Zoo.Grass", atlas: 0, x: 3594, y: 482, width: 98, height: 188 }),
       MonkeyLeaves: tx({ id: "Zoo.MonkeyLeaves", atlas: 0, x: 3337, y: 0, width: 680, height: 54 }),
       MonkeyOok: tx({ id: "Zoo.MonkeyOok", atlas: 0, x: 0, y: 1346, width: 1750, height: 360 }),
+      MonkeyVines: tx({ id: "Zoo.MonkeyVines", atlas: 0, x: 3337, y: 305, width: 394, height: 176 }),
       Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1707, width: 1750, height: 360 }),
       Terrain: tx({ id: "Zoo.Terrain", atlas: 0, x: 0, y: 1003, width: 1920, height: 342 }),
       Title: tx({ id: "Zoo.Title", atlas: 0, x: 3337, y: 108, width: 464, height: 196 }),
