@@ -41,8 +41,7 @@ export function frameZoo() {
             .at(1920, 0),
         Sprite.from(Tx.Zoo.Vines)
             .anchored(1, 0)
-            .at(1920, 0)
-            .mixin(mxnFxBoilDisplacement),
+            .at(1920, 0),
         objZooMonkey(0xb0b0b0, 50)
             .at(1300, 20),
         objZooMonkey(0xffffff, 100)
@@ -76,8 +75,7 @@ export function frameZoo() {
             .scaled(-1, 1),
         Sprite.from(Tx.Zoo.Title)
             .anchored(0.5, 1)
-            .at(1920 / 2, 1080 - 28)
-            .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 }),
+            .at(1920 / 2, 1080 - 28),
         objZooSun()
             .at(30, 30),
         // Sprite.from(Tx.Zoo.Clouds)
