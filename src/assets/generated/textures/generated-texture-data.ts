@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 30 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 31 }];
 
 interface TxData {
   id: string;
@@ -22,10 +22,10 @@ function txs<T>(tx: (data: TxData) => T) {
       },
     },
     Font: {
-      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 1751, y: 1630, width: 128, height: 8 }),
+      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 3802, y: 285, width: 128, height: 8 }),
       ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 1751, y: 1521, width: 160, height: 34 }),
       Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 1751, y: 1556, width: 160, height: 34 }),
-      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 1880, y: 1630, width: 102, height: 24 }),
+      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 3937, y: 229, width: 102, height: 24 }),
       GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 3806, y: 55, width: 256, height: 128 }),
       OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 3732, y: 370, width: 308, height: 208 }),
     },
@@ -36,7 +36,7 @@ function txs<T>(tx: (data: TxData) => T) {
     Overlay: {
       FovInner: tx({ id: "Overlay.FovInner", atlas: 0, x: 0, y: 2068, width: 1024, height: 1024 }),
       Fov: tx({ id: "Overlay.Fov", atlas: 0, x: 1025, y: 2068, width: 1024, height: 1024 }),
-      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 3802, y: 184, width: 108, height: 44 }),
+      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 3937, y: 184, width: 108, height: 44 }),
     },
     Showcase: {
       Film: tx({ id: "Showcase.Film", atlas: 0, x: 1985, y: 0, width: 1080, height: 1920 }),
@@ -54,6 +54,7 @@ function txs<T>(tx: (data: TxData) => T) {
       MonkeyOok: tx({ id: "Zoo.MonkeyOok", atlas: 0, x: 0, y: 1346, width: 1750, height: 360 }),
       MonkeyVines: tx({ id: "Zoo.MonkeyVines", atlas: 0, x: 3337, y: 305, width: 394, height: 176 }),
       Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1707, width: 1750, height: 360 }),
+      SunFace: tx({ id: "Zoo.SunFace", atlas: 0, x: 3802, y: 184, width: 134, height: 100 }),
       Terrain: tx({ id: "Zoo.Terrain", atlas: 0, x: 0, y: 1003, width: 1920, height: 342 }),
       Title: tx({ id: "Zoo.Title", atlas: 0, x: 3337, y: 108, width: 464, height: 196 }),
       Tree: tx({ id: "Zoo.Tree", atlas: 0, x: 3126, y: 0, width: 210, height: 1080 }),
