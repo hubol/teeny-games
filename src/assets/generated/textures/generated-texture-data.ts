@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 24 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 28 }];
 
 interface TxData {
   id: string;
@@ -15,43 +15,47 @@ function txs<T>(tx: (data: TxData) => T) {
   return {
     Cell: {
       Human: {
-        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 1831, y: 1605, width: 152, height: 38 }),
-        Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 1954, y: 1678, width: 26, height: 24 }),
-        Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 1963, y: 1644, width: 18, height: 26 }),
-        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 1751, y: 1605, width: 42, height: 40 }),
+        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 1751, y: 1780, width: 152, height: 38 }),
+        Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 3806, y: 256, width: 26, height: 24 }),
+        Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 1959, y: 1355, width: 18, height: 26 }),
+        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 4018, y: 0, width: 42, height: 40 }),
       },
     },
     Font: {
-      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 1831, y: 1644, width: 128, height: 8 }),
-      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 1751, y: 1535, width: 160, height: 34 }),
-      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 1751, y: 1570, width: 160, height: 34 }),
-      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 1860, y: 1653, width: 102, height: 24 }),
-      GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 1522, y: 1916, width: 256, height: 128 }),
-      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 1522, y: 1707, width: 308, height: 208 }),
+      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 1850, y: 1346, width: 128, height: 8 }),
+      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 1751, y: 1710, width: 160, height: 34 }),
+      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 1751, y: 1745, width: 160, height: 34 }),
+      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 1850, y: 1400, width: 102, height: 24 }),
+      GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 3838, y: 55, width: 256, height: 128 }),
+      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 3066, y: 1338, width: 308, height: 208 }),
     },
     Fx: {
-      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 501, y: 2017, width: 256, height: 256 }),
+      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 3838, y: 184, width: 256, height: 256 }),
     },
     Overlay: {
-      FovInner: tx({ id: "Overlay.FovInner", atlas: 0, x: 3066, y: 0, width: 1024, height: 1024 }),
-      Fov: tx({ id: "Overlay.Fov", atlas: 0, x: 3066, y: 1025, width: 1024, height: 1024 }),
-      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 1751, y: 1653, width: 108, height: 44 }),
+      FovInner: tx({ id: "Overlay.FovInner", atlas: 0, x: 0, y: 2068, width: 1024, height: 1024 }),
+      Fov: tx({ id: "Overlay.Fov", atlas: 0, x: 1025, y: 2068, width: 1024, height: 1024 }),
+      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 1850, y: 1355, width: 108, height: 44 }),
     },
     Showcase: {
       Film: tx({ id: "Showcase.Film", atlas: 0, x: 1985, y: 0, width: 1080, height: 1920 }),
     },
     Virus: {
-      Layers: tx({ id: "Virus.Layers", atlas: 0, x: 501, y: 1964, width: 468, height: 52 }),
-      Outline: tx({ id: "Virus.Outline", atlas: 0, x: 1779, y: 1916, width: 174, height: 174 }),
+      Layers: tx({ id: "Virus.Layers", atlas: 0, x: 3337, y: 256, width: 468, height: 52 }),
+      Outline: tx({ id: "Virus.Outline", atlas: 0, x: 1751, y: 1535, width: 174, height: 174 }),
     },
     Zoo: {
-      Clouds: tx({ id: "Zoo.Clouds", atlas: 0, x: 0, y: 1707, width: 1024, height: 256 }),
-      GiraffeWalk0: tx({ id: "Zoo.GiraffeWalk0", atlas: 0, x: 1025, y: 1707, width: 496, height: 1002 }),
+      Clouds: tx({ id: "Zoo.Clouds", atlas: 0, x: 3066, y: 1081, width: 1024, height: 256 }),
+      GiraffeWalk0: tx({ id: "Zoo.GiraffeWalk0", atlas: 0, x: 0, y: 3093, width: 496, height: 1002 }),
       Giraffe: tx({ id: "Zoo.Giraffe", atlas: 0, x: 0, y: 0, width: 1984, height: 1002 }),
-      Grass: tx({ id: "Zoo.Grass", atlas: 0, x: 1831, y: 1346, width: 98, height: 188 }),
-      Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1346, width: 1750, height: 360 }),
+      Grass: tx({ id: "Zoo.Grass", atlas: 0, x: 1751, y: 1346, width: 98, height: 188 }),
+      MonkeyLeaves: tx({ id: "Zoo.MonkeyLeaves", atlas: 0, x: 3337, y: 0, width: 680, height: 54 }),
+      MonkeyOok: tx({ id: "Zoo.MonkeyOok", atlas: 0, x: 0, y: 1346, width: 1750, height: 360 }),
+      Monkey: tx({ id: "Zoo.Monkey", atlas: 0, x: 0, y: 1707, width: 1750, height: 360 }),
       Terrain: tx({ id: "Zoo.Terrain", atlas: 0, x: 0, y: 1003, width: 1920, height: 342 }),
-      Title: tx({ id: "Zoo.Title", atlas: 0, x: 0, y: 1964, width: 500, height: 200 }),
+      Title: tx({ id: "Zoo.Title", atlas: 0, x: 3337, y: 55, width: 500, height: 200 }),
+      Tree: tx({ id: "Zoo.Tree", atlas: 0, x: 3126, y: 0, width: 210, height: 1080 }),
+      Vines: tx({ id: "Zoo.Vines", atlas: 0, x: 1751, y: 1921, width: 1374, height: 140 }),
     },
   };
 }

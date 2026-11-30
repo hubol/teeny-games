@@ -1,29 +1,56 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../../assets/textures";
 import { blendColor } from "../../../lib/color/blend-color";
+import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { RgbInt } from "../../../lib/math/number-alias-types";
 import { Rng } from "../../../lib/math/rng";
+import { AdjustColor } from "../../../lib/pixi/adjust-color";
 import { container } from "../../../lib/pixi/container";
 import { scene } from "../../globals";
 import { mxnFxBoilSine } from "../../mixins/fx/mxn-fx-boil-sine";
+import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 
-const [txTailEnd, txTorso, txStick, txNoggin, txFace] = Tx.Zoo.Monkey.split({ width: 350 });
+const txsMonkeyLeaves = Tx.Zoo.MonkeyLeaves.split({ count: 2 });
+
+const monkeyTxIndices = {
+    tailEnd: 0,
+    torso: 1,
+    stick: 2,
+    noggin: 3,
+    face: 4,
+};
+
+const poseTxs = {
+    default: Tx.Zoo.Monkey.split({ width: 350 }),
+    ook: Tx.Zoo.MonkeyOok.split({ width: 350 }),
+};
 
 export function objZooMonkey(tint: RgbInt, maxStretch: number) {
+    let pose: keyof typeof poseTxs = "default";
+
+    function objMonkeySprite(subimage: keyof typeof monkeyTxIndices) {
+        function getTexture() {
+            return poseTxs[pose][monkeyTxIndices[subimage]];
+        }
+
+        return Sprite.from(getTexture())
+            .step(self => self.texture = getTexture());
+    }
+
     const torsoObj = container(
-        Sprite.from(txNoggin)
+        objMonkeySprite("noggin")
             .mixin(mxnFxBoilSine, "position", 5)
             .tinted(tint),
-        Sprite.from(txTorso)
+        objMonkeySprite("torso")
             .tinted(tint),
-        Sprite.from(txFace)
+        objMonkeySprite("face")
             .mixin(mxnFxBoilSine, "position", 16),
     );
 
     const f = Rng.float(0.5, 0.75);
     const t = Rng.float(6.28);
 
-    const stickTint = blendColor(0x43743a, 0x8a9626, Rng.float());
+    const stickTint = tint === 0xffffff ? 0x68D190 : 0x40AD8C;
     return container(
         new Graphics()
             .lineStyle(18, stickTint)
@@ -31,9 +58,18 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
             .lineTo(89 - 256 * 1.3, 47 - 60 * 1.3)
             .moveTo(285, 10)
             .lineTo(290 + 230, 10 - 96),
-        Sprite.from(txStick)
+        objMonkeySprite("stick")
             .tinted(stickTint),
-        Sprite.from(txTailEnd)
+        objIndexedSprite(txsMonkeyLeaves)
+            .coro(function* (self) {
+                while (true) {
+                    self.textureIndex = Rng.int(txsMonkeyLeaves.length);
+                    yield sleep(Rng.int(500, 1000));
+                }
+            })
+            .at(-90, 0)
+            .tinted(AdjustColor.pixi(stickTint).saturate(0.2).lighten(0.2).toPixi()),
+        objMonkeySprite("tailEnd")
             .tinted(tint),
         torsoObj
             .step(self => self.y = (Math.sin(scene.ticker.ticks / 15 * f + t) + 1) * maxStretch),
@@ -44,7 +80,15 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
                 if (torsoObj.y <= 0) {
                     return;
                 }
-                self.beginFill(0xAF4521).drawRect(139, 97, 17, torsoObj.y + 2);
+                self.beginFill(0xD36021).drawRect(139, 97, 17, torsoObj.y + 2);
             }),
-    );
+    )
+        .coro(function* () {
+            while (true) {
+                yield sleep(Rng.int(5000, 8000));
+                pose = "ook";
+                yield sleep(500);
+                pose = "default";
+            }
+        });
 }

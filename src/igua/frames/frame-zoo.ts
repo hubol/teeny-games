@@ -12,11 +12,11 @@ import { objZooGiraffe } from "../objects/zoo/obj-zoo-giraffe";
 import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
 
 export function frameZoo() {
-    const terrainTint = blendColor(0x174613, 0x407727, Rng.float());
+    const terrainTint = 0x1FD3A3;
     return [
         container(
             new Graphics()
-                .beginFill(0x4978b6)
+                .beginFill(0xA384FF)
                 .drawRect(0, 0, 1920, 1080),
             new TilingSprite(NoAtlasTx.Zoo.Clouds, 1920, 256)
                 .at(0, 96)
@@ -35,10 +35,17 @@ export function frameZoo() {
                 .at(0, 1080),
         )
             .zIndexed(-2),
+        Sprite.from(Tx.Zoo.Tree)
+            .anchored(1, 0)
+            .at(1920, 0),
+        Sprite.from(Tx.Zoo.Vines)
+            .anchored(1, 0)
+            .at(1920, 0)
+            .mixin(mxnFxBoilDisplacement),
         objZooMonkey(0xb0b0b0, 50)
-            .at(1400, 20),
+            .at(1300, 20),
         objZooMonkey(0xffffff, 100)
-            .at(1600, 0),
+            .at(1550, 0),
         objZooGiraffe()
             .at(-10, 1180)
             .angled(10)
