@@ -1,13 +1,11 @@
 import { Graphics, Sprite, TilingSprite } from "pixi.js";
 import { NoAtlasTx } from "../../assets/no-atlas-textures";
 import { Tx } from "../../assets/textures";
-import { blendColor } from "../../lib/color/blend-color";
-import { factor, interp, interpv } from "../../lib/game-engine/routines/interp";
-import { sleep } from "../../lib/game-engine/routines/sleep";
+import { factor, interp } from "../../lib/game-engine/routines/interp";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { scene } from "../globals";
-import { mxnFxBoilDisplacement } from "../mixins/fx/mxn-fx-boil-displacement";
+import { mxnFxSparkling } from "../mixins/fx/mxn-fx-sparkling";
 import { objZooGiraffe } from "../objects/zoo/obj-zoo-giraffe";
 import { objZooMonkey } from "../objects/zoo/obj-zoo-monkey";
 import { objZooSun } from "../objects/zoo/obj-zoo-sun";
@@ -75,7 +73,8 @@ export function frameZoo() {
             .scaled(-1, 1),
         Sprite.from(Tx.Zoo.Title)
             .anchored(0.5, 1)
-            .at(1920 / 2, 1080 - 28),
+            .at(1920 / 2, 1080 - 28)
+            .mixin(mxnFxSparkling),
         objZooSun()
             .at(30, 30),
         // Sprite.from(Tx.Zoo.Clouds)
