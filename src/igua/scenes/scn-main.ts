@@ -27,6 +27,6 @@ export function scnMain() {
         })
         .show();
 
-    objFigurePhoto({ kind: "capture", textureRef, theme: "Zoo" })
+    objFigurePhoto({ kind: "capture", textureRef, theme: "Zoo", roundedEdges: false })
         .show();
 }

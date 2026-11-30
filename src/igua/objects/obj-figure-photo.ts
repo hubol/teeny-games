@@ -13,7 +13,13 @@ export function objFigurePhoto(args: objFigurePhoto.Args) {
     const themeId = args.kind === "fs" ? args.data.theme : args.theme;
     const theme = DataTheme.getById(themeId);
 
-    const maskObj = new Graphics().beginFill(0xff0000).drawRect(0, 0, 1920, 1080);
+    const maskObj = new Graphics().beginFill(0xff0000);
+    if (args.roundedEdges) {
+        maskObj.drawRoundedRect(0, 0, 1920, 1080, 50);
+    }
+    else {
+        maskObj.drawRect(0, 0, 1920, 1080);
+    }
 
     return container(...theme.frame(), maskObj)
         .autoSorted()
@@ -56,9 +62,13 @@ function* coroPrepareTexture(self: DisplayObject, args: objFigurePhoto.Args) {
 }
 
 export namespace objFigurePhoto {
-    export type Args = Args.FromCapture | Args.FromFs;
+    export type Args = (Args.FromCapture | Args.FromFs) & Args.Common;
 
     export namespace Args {
+        export interface Common {
+            roundedEdges: boolean;
+        }
+
         export interface FromFs {
             kind: "fs";
             data: PhotoboothFs.Photo;
