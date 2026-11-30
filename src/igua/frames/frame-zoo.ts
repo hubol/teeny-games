@@ -55,27 +55,17 @@ export function frameZoo() {
         //         yield sleep(1000);
         //     }
         // }),
-        Sprite.from(Tx.Zoo.Grass)
-            .anchored(0.5, 1)
-            .at(550, 1050)
-            .tinted(terrainTint),
-        Sprite.from(Tx.Zoo.Grass)
-            .anchored(0.5, 1)
-            .at(450, 1090)
-            .tinted(terrainTint),
-        Sprite.from(Tx.Zoo.Grass)
-            .anchored(0.5, 1)
-            .at(1350, 1050)
-            .tinted(terrainTint),
-        Sprite.from(Tx.Zoo.Grass)
-            .anchored(0.5, 1)
-            .at(1650, 1090)
-            .tinted(terrainTint),
-        Sprite.from(Tx.Zoo.Grass)
-            .anchored(0.5, 1)
+        objGrass()
+            .at(550, 1050),
+        objGrass()
+            .at(450, 1090),
+        objGrass()
+            .at(1350, 1050),
+        objGrass()
+            .at(1650, 1090),
+        objGrass()
             .at(40, 1090)
-            .scaled(-1, 1)
-            .tinted(terrainTint),
+            .scaled(-1, 1),
         Sprite.from(Tx.Zoo.Title)
             .anchored(0.5, 1)
             .at(1920 / 2, 1080 - 28)
@@ -86,4 +76,16 @@ export function frameZoo() {
         //     .at(960, 1080)
         //     .step(self => self.angle += 1),
     ];
+
+    function objGrass() {
+        return Sprite.from(Tx.Zoo.Grass)
+            .anchored(0.5, 1)
+            .tinted(terrainTint)
+            .coro(function* (self) {
+                self.angle = Rng.int(-3, 3);
+                while (true) {
+                    yield interp(self, "angle").factor(factor.sine).to(Rng.int(-3, 3)).over(Rng.int(500, 1000));
+                }
+            });
+    }
 }
