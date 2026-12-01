@@ -85,7 +85,8 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
         .coro(function* (self) {
             while (true) {
                 yield sleep(Rng.int(5000, 8000));
-                if (PhotoboothDisplay.mode === "capture") {
+                // TODO might need utility mixin
+                if (self.worldVisible && PhotoboothDisplay.mode === "capture") {
                     self.play(Sfx.Zoo.Ook.rate(0.25, 1));
                 }
                 pose = "ook";

@@ -3,6 +3,7 @@
 async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
   const sounds = await Promise.all(
     [
+      "capture/evaporate.ogg",
       "capture/flash.ogg",
       "countdown/one.ogg",
       "countdown/three.ogg",
@@ -13,16 +14,17 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
   );
   return {
     Capture: {
-      Flash: sounds[0],
+      Evaporate: sounds[0],
+      Flash: sounds[1],
     },
     Countdown: {
-      One: sounds[1],
-      Three: sounds[2],
-      Two: sounds[3],
+      One: sounds[2],
+      Three: sounds[3],
+      Two: sounds[4],
     },
-    Placeholder: sounds[4],
+    Placeholder: sounds[5],
     Zoo: {
-      Ook: sounds[5],
+      Ook: sounds[6],
     },
   };
 }

@@ -51,6 +51,7 @@ export function scnMain() {
                 yield interp(flashObj, "alpha").to(0).over(2000);
                 flashObj.destroy();
 
+                Sfx.Capture.Evaporate.rate(0.95, 1.05).play();
                 previewObj.step(self => self.angle += 4);
                 yield interpv(previewObj.scale)
                     .factor(factor.sine)
