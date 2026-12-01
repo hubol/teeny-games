@@ -1,4 +1,5 @@
 import { Graphics, Sprite } from "pixi.js";
+import { Sfx } from "../../../assets/sounds";
 import { Tx } from "../../../assets/textures";
 import { blendColor } from "../../../lib/color/blend-color";
 import { sleep } from "../../../lib/game-engine/routines/sleep";
@@ -7,6 +8,7 @@ import { Rng } from "../../../lib/math/rng";
 import { AdjustColor } from "../../../lib/pixi/adjust-color";
 import { container } from "../../../lib/pixi/container";
 import { scene } from "../../globals";
+import { PhotoboothDisplay } from "../../launch/photobooth-display";
 import { mxnFxBoilSine } from "../../mixins/fx/mxn-fx-boil-sine";
 import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 
@@ -80,9 +82,12 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
                 self.beginFill(0xD36021).drawRect(139, 97, 17, torsoObj.y + 2);
             }),
     )
-        .coro(function* () {
+        .coro(function* (self) {
             while (true) {
                 yield sleep(Rng.int(5000, 8000));
+                if (PhotoboothDisplay.mode === "capture") {
+                    self.play(Sfx.Zoo.Ook.rate(0.5, 1));
+                }
                 pose = "ook";
                 yield sleep(500);
                 pose = "default";

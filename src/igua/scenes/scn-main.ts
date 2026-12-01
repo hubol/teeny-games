@@ -5,6 +5,7 @@ import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { Null } from "../../lib/types/null";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 import { Key, scene } from "../globals";
+import { objCaptureCountdown } from "../objects/obj-capture-countdown";
 import { objFigurePhoto } from "../objects/obj-figure-photo";
 
 export function scnMain() {
@@ -19,9 +20,13 @@ export function scnMain() {
         });
 
     container()
-        .step(() => {
-            if (Key.justWentDown("Space") && textureRef.texture) {
-                const dataUrl = TextureProcessing.toDataUrl(textureRef.texture, "image/jpeg", 0.8);
+        .coro(function* () {
+            while (true) {
+                yield () => Boolean(Key.justWentDown("Space") && textureRef.texture);
+                const countdownObj = objCaptureCountdown()
+                    .show();
+                yield () => countdownObj.destroyed;
+                const dataUrl = TextureProcessing.toDataUrl(textureRef.texture!, "image/jpeg", 0.8);
                 PhotoboothFs.writePhoto({ dataUrl, theme: "Zoo" });
             }
         })
