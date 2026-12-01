@@ -1,5 +1,7 @@
 import { Graphics, Texture } from "pixi.js";
-import { interp } from "../../lib/game-engine/routines/interp";
+import { Sfx } from "../../assets/sounds";
+import { Coro } from "../../lib/game-engine/routines/coro";
+import { factor, interp, interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { container } from "../../lib/pixi/container";
@@ -28,16 +30,40 @@ export function scnMain() {
                 const countdownObj = objCaptureCountdown()
                     .show();
                 yield () => countdownObj.destroyed;
-                const flashObj = new Graphics().beginFill(0xffffff).drawRect(0, 0, 1920, 1080).show();
+                Sfx.Capture.Flash.rate(0.95, 1.05).play();
+                const flashObj = new Graphics()
+                    .beginFill(0xffffff)
+                    .drawRect(0, 0, 1920, 1080)
+                    .zIndexed(999)
+                    .show();
                 yield sleepf(1);
                 const dataUrl = TextureProcessing.toDataUrl(textureRef.texture!, "image/jpeg", 0.8);
-                PhotoboothFs.writePhoto({ dataUrl, theme: "Zoo" });
+                const data: PhotoboothFs.Photo = { dataUrl, theme: "Zoo" };
+                PhotoboothFs.writePhoto(data);
+
+                liveObj.visible = false;
+                const previewObj = objFigurePhoto({ kind: "fs", data, roundedEdges: true })
+                    .pivoted(960, 540)
+                    .at(960, 540)
+                    .scaled(0.9, 0.9)
+                    .show();
+
                 yield interp(flashObj, "alpha").to(0).over(2000);
                 flashObj.destroy();
+
+                previewObj.step(self => self.angle += 4);
+                yield interpv(previewObj.scale)
+                    .factor(factor.sine)
+                    .to(0, 0)
+                    .over(2000);
+                previewObj.destroy();
+                liveObj.visible = true;
             }
         })
         .show();
 
+    const liveObj = container().show();
+
     objFigurePhoto({ kind: "capture", textureRef, theme: "Zoo", roundedEdges: false })
-        .show();
+        .show(liveObj);
 }
