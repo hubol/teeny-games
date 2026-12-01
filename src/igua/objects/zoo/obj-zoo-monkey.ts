@@ -86,7 +86,7 @@ export function objZooMonkey(tint: RgbInt, maxStretch: number) {
             while (true) {
                 yield sleep(Rng.int(5000, 8000));
                 if (PhotoboothDisplay.mode === "capture") {
-                    self.play(Sfx.Zoo.Ook.rate(0.5, 1));
+                    self.play(Sfx.Zoo.Ook.rate(0.25, 1));
                 }
                 pose = "ook";
                 yield sleep(500);
