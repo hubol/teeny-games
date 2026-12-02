@@ -53,6 +53,7 @@ jobs:
           dst-artifact: build-win
           platform: win
           screens-count: 2
+          display-mode: fullscreen
   
   deploy-itch:
     needs: [build, build-win]
