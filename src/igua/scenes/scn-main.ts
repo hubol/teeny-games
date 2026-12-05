@@ -63,6 +63,8 @@ export function scnMain() {
         })
         .show();
 
+    // Trigger build
+
     const liveObj = container().show();
 
     objFigurePhoto({ kind: "capture", textureRef, theme: "Zoo", roundedEdges: false })
