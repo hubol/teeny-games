@@ -79,6 +79,8 @@ const KeyCodes = [
     "Slash",
     "Space",
     "Tab",
+    "PageDown",
+    "PageUp",
 ] as const;
 
 export type KeyCode = typeof KeyCodes[number];
