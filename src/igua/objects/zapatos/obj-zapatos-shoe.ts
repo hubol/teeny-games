@@ -36,6 +36,7 @@ export function objZapatosShoe(rng = prng) {
 
     return container(
         Sprite.from(Tx.Zapatos.Parachute)
+            .at(0, 15)
             .scaled(rng.intp(), 1.25)
             .anchored(0.5, 1)
             .coro(function* (self) {

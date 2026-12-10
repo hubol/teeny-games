@@ -35,7 +35,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Text2: tx({ id: "Fx.Countdown.Text2", atlas: 0, x: 3013, y: 3223, width: 562, height: 776 }),
         Text3: tx({ id: "Fx.Countdown.Text3", atlas: 0, x: 2530, y: 2554, width: 482, height: 790 }),
       },
-      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 3576, y: 3624, width: 256, height: 256 }),
+      Displacement: tx({ id: "Fx.Displacement", atlas: 0, x: 3576, y: 3634, width: 256, height: 256 }),
       Sparkle64Px: tx({ id: "Fx.Sparkle64Px", atlas: 0, x: 469, y: 4009, width: 320, height: 64 }),
     },
     Overlay: {
@@ -53,7 +53,7 @@ function txs<T>(tx: (data: TxData) => T) {
     },
     Zapatos: {
       Footstep: tx({ id: "Zapatos.Footstep", atlas: 0, x: 3925, y: 3293, width: 158, height: 66 }),
-      Parachute: tx({ id: "Zapatos.Parachute", atlas: 0, x: 3576, y: 3223, width: 348, height: 400 }),
+      Parachute: tx({ id: "Zapatos.Parachute", atlas: 0, x: 3576, y: 3223, width: 348, height: 410 }),
       Shoes: {
         V0: tx({ id: "Zapatos.Shoes.V0", atlas: 0, x: 3066, y: 1282, width: 1008, height: 285 }),
         V1: tx({ id: "Zapatos.Shoes.V1", atlas: 0, x: 1611, y: 2554, width: 918, height: 304 }),

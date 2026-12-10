@@ -13,6 +13,8 @@ const rng = Rng;
 
 export function objZapatosFootsteps() {
     const tint = AdjustColor.hsv(rng.float(360), rng.float(80, 100), rng.float(50, 80)).toPixi();
+    const rotationAdjustMax = rng.float(0.1, 0.3);
+    const gaitBonus = Rng.float(40);
     return container()
         .coro(function* (self) {
             const [startPosition, endPosition] = getOutOfBoundsPositions();
@@ -32,8 +34,8 @@ export function objZapatosFootsteps() {
 
                     obj.rotation = -rotation;
 
-                    position.add(vdir.inv(rotation), Rng.float(150, 200));
-                    rotation += Rng.float(-0.1, 0.1);
+                    position.add(vdir.inv(rotation), Rng.float(150, 200) + gaitBonus);
+                    rotation += Rng.intp() * rotationAdjustMax;
 
                     yield sleep(Rng.float(300, 500));
                 }

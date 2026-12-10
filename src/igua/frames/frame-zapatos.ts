@@ -25,7 +25,7 @@ export function frameZapatos(rng: PseudoRng) {
                 while (true) {
                     objZapatosFootsteps()
                         .show(self);
-                    yield sleep(Rng.float(1000, 2000));
+                    yield sleep(Rng.float(800, 1600));
                 }
             })
             .zIndexed(-2),
