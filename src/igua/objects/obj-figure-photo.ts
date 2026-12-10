@@ -4,8 +4,6 @@ import { container } from "../../lib/pixi/container";
 import { DataTheme } from "../data/data-theme";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 
-const f = 0.9;
-
 export function objFigurePhoto(args: objFigurePhoto.Args) {
     const api = {
         data: args.kind === "fs" ? args.data : null,
@@ -30,24 +28,28 @@ export function objFigurePhoto(args: objFigurePhoto.Args) {
         .masked(maskObj)
         .coro(function* (self) {
             const texture = yield* coroPrepareTexture(self, args);
-            const scale = (1920 / texture.width) * f;
+            const scale = 1920 / texture.width;
 
             const width = texture.width * scale;
             const height = texture.height * scale;
 
-            const maskObj = new Graphics()
-                .beginFill(0xff0000)
-                .drawRoundedRect(-width / 2, -height / 2, width, height, 50)
-                .at(960, 540)
+            const photoObj = theme.transformPhotoObj(container())
+                .zIndexed(-1)
                 .show(self);
 
-            const sprite = Sprite.from(texture)
+            const maskObj = theme.drawPhotoMask(
+                new Graphics()
+                    .beginFill(0xff0000),
+                width,
+                height,
+            )
+                .show(photoObj);
+
+            Sprite.from(texture)
                 .scaled(-scale, scale)
                 .anchored(0.5, 0.5)
-                .at(960, 540)
-                .zIndexed(-1)
                 .masked(maskObj)
-                .show(self);
+                .show(photoObj);
         })
         .merge({ objFigurePhoto: api })
         .track(objFigurePhoto);
