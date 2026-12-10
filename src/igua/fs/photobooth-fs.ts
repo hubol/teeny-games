@@ -29,5 +29,6 @@ export namespace PhotoboothFs {
     export interface Photo {
         dataUrl: string;
         theme: DataTheme.Id;
+        seed: Integer;
     }
 }

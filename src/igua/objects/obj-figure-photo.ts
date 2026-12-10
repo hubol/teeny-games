@@ -1,4 +1,5 @@
 import { BaseTexture, DisplayObject, Graphics, SCALE_MODES, Sprite, Texture } from "pixi.js";
+import { PseudoRng, Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { DataTheme } from "../data/data-theme";
 import { PhotoboothFs } from "../fs/photobooth-fs";
@@ -8,6 +9,7 @@ const f = 0.9;
 export function objFigurePhoto(args: objFigurePhoto.Args) {
     const api = {
         data: args.kind === "fs" ? args.data : null,
+        seed: (args.kind === "fs" ? args.data.seed : null) ?? Rng.int(21474836, 2147483647),
     };
 
     const themeId = args.kind === "fs" ? args.data.theme : args.theme;
@@ -21,7 +23,9 @@ export function objFigurePhoto(args: objFigurePhoto.Args) {
         maskObj.drawRect(0, 0, 1920, 1080);
     }
 
-    return container(...theme.frame(), maskObj)
+    const prng = new PseudoRng(api.seed);
+
+    return container(...theme.frame(prng), maskObj)
         .autoSorted()
         .masked(maskObj)
         .coro(function* (self) {
