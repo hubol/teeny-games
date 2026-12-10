@@ -1,5 +1,6 @@
 import { Graphics, Texture } from "pixi.js";
 import { Sfx } from "../../assets/sounds";
+import { UrlParams } from "../../lib/browser/url-params";
 import { Coro } from "../../lib/game-engine/routines/coro";
 import { factor, interp, interpv, interpvr } from "../../lib/game-engine/routines/interp";
 import { sleepf } from "../../lib/game-engine/routines/sleep";
@@ -7,6 +8,7 @@ import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
 import { container } from "../../lib/pixi/container";
 import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { Null } from "../../lib/types/null";
+import { DataTheme } from "../data/data-theme";
 import { PhotoboothFs } from "../fs/photobooth-fs";
 import { Key, scene } from "../globals";
 import { objCaptureCountdown } from "../objects/obj-capture-countdown";
@@ -23,6 +25,9 @@ export function scnMain() {
             textureRef.texture = tx;
         });
 
+    // TODO
+    const theme = DataTheme.ids.find(id => id === UrlParams.get("devTheme")) ?? "Zoo";
+
     container()
         .coro(function* () {
             while (true) {
@@ -38,7 +43,7 @@ export function scnMain() {
                     .show();
                 yield sleepf(1);
                 const dataUrl = TextureProcessing.toDataUrl(textureRef.texture!, "image/jpeg", 0.8);
-                const data: PhotoboothFs.Photo = { dataUrl, theme: "Zoo" };
+                const data: PhotoboothFs.Photo = { dataUrl, theme };
                 PhotoboothFs.writePhoto(data);
 
                 liveObj.visible = false;
@@ -67,6 +72,6 @@ export function scnMain() {
 
     const liveObj = container().show();
 
-    objFigurePhoto({ kind: "capture", textureRef, theme: "Zoo", roundedEdges: false })
+    objFigurePhoto({ kind: "capture", textureRef, theme, roundedEdges: false })
         .show(liveObj);
 }
