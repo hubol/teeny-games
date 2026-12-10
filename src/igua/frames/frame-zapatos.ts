@@ -34,11 +34,13 @@ export function frameZapatos(rng: PseudoRng) {
                 while (true) {
                     for (let i = 0; i < 2; i++) {
                         const dx = Rng.float(200, 400);
+                        const ddx = Rng.float(-0.1, 0.1);
                         objZapatosShoe(rng)
                             .at(i === 0 ? dx : FrameConsts.width - dx, -200)
                             .step(self => {
+                                self.x += ddx;
                                 self.y += 3;
-                                if (self.y >= FrameConsts.height + 200) {
+                                if (self.y >= FrameConsts.height + 500) {
                                     self.destroy();
                                 }
                             })
