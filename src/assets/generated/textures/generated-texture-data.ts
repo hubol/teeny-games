@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 46 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 47 }];
 
 interface TxData {
   id: string;
@@ -15,17 +15,17 @@ function txs<T>(tx: (data: TxData) => T) {
   return {
     Cell: {
       Human: {
-        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 2751, y: 2471, width: 152, height: 38 }),
+        Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 1538, y: 3189, width: 152, height: 38 }),
         Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 1081, y: 2302, width: 26, height: 24 }),
         Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 4075, y: 1282, width: 18, height: 26 }),
-        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 2751, y: 2510, width: 42, height: 40 }),
+        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 3492, y: 2016, width: 42, height: 40 }),
       },
     },
     Font: {
       Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 2590, y: 2541, width: 128, height: 8 }),
       ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 2590, y: 2471, width: 160, height: 34 }),
       Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 2590, y: 2506, width: 160, height: 34 }),
-      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 2904, y: 2262, width: 102, height: 24 }),
+      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 2910, y: 2262, width: 102, height: 24 }),
       GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 3126, y: 1915, width: 256, height: 128 }),
       OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 2590, y: 2262, width: 308, height: 208 }),
     },
@@ -52,6 +52,7 @@ function txs<T>(tx: (data: TxData) => T) {
       Outline: tx({ id: "Virus.Outline", atlas: 0, x: 606, y: 3832, width: 174, height: 174 }),
     },
     Zapatos: {
+      Footstep: tx({ id: "Zapatos.Footstep", atlas: 0, x: 2751, y: 2471, width: 158, height: 66 }),
       Shoes: {
         V0: tx({ id: "Zapatos.Shoes.V0", atlas: 0, x: 3066, y: 1282, width: 1008, height: 285 }),
         V1: tx({ id: "Zapatos.Shoes.V1", atlas: 0, x: 1611, y: 2554, width: 918, height: 304 }),

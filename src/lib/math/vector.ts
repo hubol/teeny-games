@@ -1,5 +1,5 @@
 import { nlerp } from "./number";
-import { Vector, VectorSimple } from "./vector-type";
+import { Vector, VectorSimple, vnew } from "./vector-type";
 
 export function perpendicular(vec: Vector) {
     const tmp = vec.x;
@@ -59,6 +59,10 @@ export function moveTowards(a: Vector, b: VectorSimple, d: number) {
 export function vdir(v: VectorSimple) {
     return Math.atan2(-v.y, v.x);
 }
+
+vdir.inv = function vdirInv (radians: number) {
+    return vnew(Math.cos(radians), -Math.sin(radians));
+};
 
 export function vequals(vector0: VectorSimple, vector1: VectorSimple) {
     return vector0.x === vector1.x && vector0.y === vector1.y;
