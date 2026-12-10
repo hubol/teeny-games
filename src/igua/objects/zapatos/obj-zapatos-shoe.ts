@@ -31,7 +31,8 @@ export function objZapatosShoe(rng = prng) {
     //     .hsv(rng.float(360), rng.float(20, 60), rng.float(20, 60))
     //     .toPixi();
 
-    const scaleX = isFacingRight ? 1 : -1;
+    // const scaleX = isFacingRight ? 1 : -1;
+    const scaleX = 1;
 
     return container(
         Sprite.from(Tx.Zapatos.Parachute)
