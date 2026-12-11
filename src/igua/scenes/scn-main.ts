@@ -31,15 +31,16 @@ export function scnMain() {
 
     let themeIndex = 0;
 
-    function objPhotoLive() {
+    function getNextPhotoArgs(): objFigurePhoto.Args {
         const theme = themeIds[(themeIndex++) % themeIds.length];
-        return objFigurePhoto({ kind: "capture", textureRef, theme, roundedEdges: false });
+        return { kind: "capture", textureRef, theme, roundedEdges: false };
     }
 
     container()
         .coro(function* () {
             while (true) {
-                const livePhotoObj = objPhotoLive()
+                const args = getNextPhotoArgs();
+                const livePhotoObj = objFigurePhoto(args)
                     .show();
                 const { theme, seed } = livePhotoObj.objFigurePhoto;
 
@@ -58,23 +59,25 @@ export function scnMain() {
                 const data: PhotoboothFs.Photo = { dataUrl, theme, seed };
                 PhotoboothFs.writePhoto(data);
 
-                livePhotoObj.destroy();
-                const previewObj = objFigurePhoto({ kind: "fs", data, roundedEdges: true })
+                args.kind = "fs";
+                // @ts-expect-error
+                args.data = data;
+
+                livePhotoObj
                     .pivoted(960, 540)
                     .at(960, 540)
-                    .scaled(0.9, 0.9)
-                    .show();
+                    .scaled(0.9, 0.9);
 
                 yield interp(flashObj, "alpha").to(0).over(2000);
                 flashObj.destroy();
 
                 Sfx.Capture.Evaporate.rate(0.95, 1.05).play();
-                previewObj.step(self => self.angle += 4);
-                yield interpv(previewObj.scale)
+                livePhotoObj.step(self => self.angle += 4);
+                yield interpv(livePhotoObj.scale)
                     .factor(factor.sine)
                     .to(0, 0)
                     .over(2000);
-                previewObj.destroy();
+                livePhotoObj.destroy();
             }
         })
         .show();

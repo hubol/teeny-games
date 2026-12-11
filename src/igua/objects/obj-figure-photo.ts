@@ -1,4 +1,5 @@
 import { BaseTexture, DisplayObject, Graphics, SCALE_MODES, Sprite, Texture } from "pixi.js";
+import { onPrimitiveMutate } from "../../lib/game-engine/routines/on-primitive-mutate";
 import { PseudoRng, Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { DataTheme } from "../data/data-theme";
@@ -46,11 +47,19 @@ export function objFigurePhoto(args: objFigurePhoto.Args) {
             )
                 .show(photoObj);
 
-            Sprite.from(texture)
+            const imageObj = Sprite.from(texture)
                 .scaled(-scale, scale)
                 .anchored(0.5, 0.5)
                 .masked(maskObj)
                 .show(photoObj);
+
+            // TODO this is ahack
+            yield onPrimitiveMutate(() => args.kind);
+
+            if (args.kind === "fs") {
+                const texture = yield* coroPrepareTexture(self, args);
+                imageObj.texture = texture;
+            }
         })
         .merge({ objFigurePhoto: api })
         .track(objFigurePhoto);
@@ -61,7 +70,7 @@ function* coroPrepareTexture(self: DisplayObject, args: objFigurePhoto.Args) {
         const baseTexture = new BaseTexture(args.data.dataUrl, { scaleMode: SCALE_MODES.LINEAR });
         yield () => baseTexture.valid;
         self.on("destroyed", () => setTimeout(() => baseTexture.destroy(), 1000));
-        return baseTexture;
+        return new Texture(baseTexture);
     }
 
     yield () => args.textureRef.texture?.valid ?? false;
