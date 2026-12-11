@@ -4,6 +4,7 @@ import { UrlParams } from "../../lib/browser/url-params";
 import { factor, interp, interpv } from "../../lib/game-engine/routines/interp";
 import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { UserMediaTexture } from "../../lib/game-engine/user-media-texture";
+import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { TextureProcessing } from "../../lib/pixi/texture-processing";
 import { Null } from "../../lib/types/null";
@@ -24,12 +25,24 @@ export function scnMain() {
             textureRef.texture = tx;
         });
 
-    // TODO
-    const theme = DataTheme.ids.find(id => id === UrlParams.get("devTheme")) ?? "Zoo";
+    const defaultThemeId = DataTheme.ids.find(id => id === UrlParams.get("devTheme")) ?? "Zoo";
+    const themeIds = Rng.shuffle(DataTheme.ids.filter(id => id !== defaultThemeId));
+    themeIds.unshift(defaultThemeId);
+
+    let themeIndex = 0;
+
+    function objPhotoLive() {
+        const theme = themeIds[(themeIndex++) % themeIds.length];
+        return objFigurePhoto({ kind: "capture", textureRef, theme, roundedEdges: false });
+    }
 
     container()
         .coro(function* () {
             while (true) {
+                const livePhotoObj = objPhotoLive()
+                    .show();
+                const { theme, seed } = livePhotoObj.objFigurePhoto;
+
                 yield () => Boolean(Key.justWentDown("Space") && textureRef.texture);
                 const countdownObj = objCaptureCountdown()
                     .show();
@@ -42,10 +55,10 @@ export function scnMain() {
                     .show();
                 yield sleepf(1);
                 const dataUrl = TextureProcessing.toDataUrl(textureRef.texture!, "image/jpeg", 0.8);
-                const data: PhotoboothFs.Photo = { dataUrl, theme, seed: photoObj.objFigurePhoto.seed };
+                const data: PhotoboothFs.Photo = { dataUrl, theme, seed };
                 PhotoboothFs.writePhoto(data);
 
-                liveObj.visible = false;
+                livePhotoObj.destroy();
                 const previewObj = objFigurePhoto({ kind: "fs", data, roundedEdges: true })
                     .pivoted(960, 540)
                     .at(960, 540)
@@ -62,15 +75,7 @@ export function scnMain() {
                     .to(0, 0)
                     .over(2000);
                 previewObj.destroy();
-                liveObj.visible = true;
             }
         })
         .show();
-
-    // Trigger build
-
-    const liveObj = container().show();
-
-    const photoObj = objFigurePhoto({ kind: "capture", textureRef, theme, roundedEdges: false })
-        .show(liveObj);
 }

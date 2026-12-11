@@ -6,6 +6,7 @@ import { PhotoboothFs } from "../fs/photobooth-fs";
 
 export function objFigurePhoto(args: objFigurePhoto.Args) {
     const api = {
+        theme: args.kind === "fs" ? args.data.theme : args.theme,
         data: args.kind === "fs" ? args.data : null,
         seed: (args.kind === "fs" ? args.data.seed : null) ?? Rng.int(21474836, 2147483647),
     };
@@ -86,4 +87,6 @@ export namespace objFigurePhoto {
             theme: DataTheme.Id;
         }
     }
+
+    export type Type = ReturnType<typeof objFigurePhoto>;
 }
