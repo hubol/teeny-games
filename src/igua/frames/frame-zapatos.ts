@@ -24,7 +24,6 @@ export function frameZapatos(rng: PseudoRng) {
             })
             .zIndexed(-2),
         Sprite.from(Tx.Zapatos.Title)
-            .tinted(0x9e56bb)
             .at(980, 649)
             .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 }),
         container()

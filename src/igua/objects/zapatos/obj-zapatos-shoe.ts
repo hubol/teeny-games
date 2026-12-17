@@ -1,12 +1,14 @@
 import { Sprite, Texture } from "pixi.js";
 import { Tx } from "../../../assets/textures";
 import { factor, interp } from "../../../lib/game-engine/routines/interp";
+import { sleep } from "../../../lib/game-engine/routines/sleep";
 import { PseudoRng, Rng } from "../../../lib/math/rng";
 import { Vector, vnew } from "../../../lib/math/vector-type";
 import { AdjustColor } from "../../../lib/pixi/adjust-color";
 import { container } from "../../../lib/pixi/container";
 import { mxnFxBoilSine } from "../../mixins/fx/mxn-fx-boil-sine";
 import { objDevPositioner } from "../dev/obj-dev-positioner";
+import { objIndexedSprite } from "../utils/obj-indexed-sprite";
 
 const facingRightTxs = [Tx.Zapatos.Shoes.V4, Tx.Zapatos.Shoes.V5];
 
@@ -35,9 +37,13 @@ const shoeConfigs = Object.values(Tx.Zapatos.Shoes)
 
 const prng = new PseudoRng();
 
+const txsParachute = Tx.Zapatos.ParachuteAnimated.split({ width: 348 });
+const parachuteFaceTxs = Tx.Zapatos.ParachuteFace.split({ width: 238 });
+
 export function objZapatosShoe(rng = prng) {
     const config = rng.item(shoeConfigs);
     const [txPrimary, txSecondary, txFace] = config.txs;
+    const txParachuteFace = rng.bool() ? Texture.EMPTY : Rng.item(parachuteFaceTxs);
 
     const primaryTint = AdjustColor
         .hsv(rng.float(360), rng.float(30, 90), rng.float(90, 100))
@@ -55,15 +61,30 @@ export function objZapatosShoe(rng = prng) {
     // const scaleX = isFacingRight ? 1 : -1;
     const scaleX = 1;
 
+    const parachuteFaceObj = Sprite.from(txParachuteFace);
     return container(
         container(
-            Sprite.from(Tx.Zapatos.Parachute)
-                .add(config.parachutePosition)
-                .scaled(rng.intp(), 1.25)
-                .anchored(0.5, 1)
-                .coro(function* (self) {
-                    yield interp(self.scale, "y").factor(factor.sine).to(1).over(Rng.float(6000, 8000));
-                }),
+            container(
+                objIndexedSprite(txsParachute)
+                    .scaled(rng.intp(), 1.25)
+                    .anchored(0.5, 1)
+                    .coro(function* (self) {
+                        yield interp(self.scale, "y").factor(factor.sine).to(1).over(Rng.float(6000, 8000));
+                    })
+                    .coro(function* (self) {
+                        while (true) {
+                            yield sleep(Rng.int(300, 500));
+                            const previousTextureIndex = self.textureIndex;
+                            self.textureIndex = Rng.int(txsParachute.length);
+                            if (self.textureIndex !== previousTextureIndex) {
+                                parachuteFaceObj.pivot.at(Rng.int(-5, 5), Rng.int(-5, 5));
+                            }
+                        }
+                    }),
+                parachuteFaceObj
+                    .at(-115, -395),
+            )
+                .add(config.parachutePosition),
             Sprite.from(txPrimary)
                 .tinted(primaryTint),
             Sprite.from(txSecondary)
