@@ -1,7 +1,7 @@
 // This file is generated
 
 const atlases = [
-  { url: require("./atlas0.png"), texturesCount: 49 },
+  { url: require("./atlas0.png"), texturesCount: 55 },
   { url: require("./atlas1.png"), texturesCount: 4 },
 ];
 
@@ -21,7 +21,7 @@ function txs<T>(tx: (data: TxData) => T) {
         Face: tx({ id: "Cell.Human.Face", atlas: 0, x: 1114, y: 2506, width: 152, height: 38 }),
         Mitochondrion0: tx({ id: "Cell.Human.Mitochondrion0", atlas: 0, x: 1003, y: 4070, width: 26, height: 24 }),
         Mitochondrion1: tx({ id: "Cell.Human.Mitochondrion1", atlas: 0, x: 1030, y: 4070, width: 18, height: 26 }),
-        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 4051, y: 2826, width: 42, height: 40 }),
+        Nucleus: tx({ id: "Cell.Human.Nucleus", atlas: 0, x: 4051, y: 2851, width: 42, height: 40 }),
       },
     },
     Font: {
@@ -57,9 +57,13 @@ function txs<T>(tx: (data: TxData) => T) {
     Zapatos: {
       Background: tx({ id: "Zapatos.Background", atlas: 0, x: 0, y: 1003, width: 1920, height: 598 }),
       Footstep: tx({ id: "Zapatos.Footstep", atlas: 0, x: 2427, y: 3689, width: 158, height: 66 }),
+      GrassLarge: tx({ id: "Zapatos.GrassLarge", atlas: 0, x: 1751, y: 1945, width: 159, height: 150 }),
+      GrassSmall: tx({ id: "Zapatos.GrassSmall", atlas: 0, x: 4047, y: 1916, width: 49, height: 52 }),
       ParachuteAnimated: tx({ id: "Zapatos.ParachuteAnimated", atlas: 0, x: 0, y: 3517, width: 1044, height: 410 }),
       ParachuteFace: tx({ id: "Zapatos.ParachuteFace", atlas: 0, x: 0, y: 3928, width: 714, height: 94 }),
       Parachute: tx({ id: "Zapatos.Parachute", atlas: 0, x: 3702, y: 2952, width: 348, height: 410 }),
+      RockLarge: tx({ id: "Zapatos.RockLarge", atlas: 0, x: 2586, y: 3689, width: 117, height: 72 }),
+      RockSmall: tx({ id: "Zapatos.RockSmall", atlas: 0, x: 4051, y: 2826, width: 44, height: 24 }),
       Shoes: {
         V0: tx({ id: "Zapatos.Shoes.V0", atlas: 0, x: 3066, y: 1338, width: 1008, height: 285 }),
         V1: tx({ id: "Zapatos.Shoes.V1", atlas: 0, x: 2024, y: 3765, width: 918, height: 304 }),
@@ -73,6 +77,8 @@ function txs<T>(tx: (data: TxData) => T) {
         V9: tx({ id: "Zapatos.Shoes.V9", atlas: 0, x: 1045, y: 3765, width: 978, height: 291 }),
         V10: tx({ id: "Zapatos.Shoes.V10", atlas: 0, x: 0, y: 2506, width: 1113, height: 233 }),
       },
+      Star1: tx({ id: "Zapatos.Star1", atlas: 0, x: 1243, y: 2646, width: 23, height: 28 }),
+      Star: tx({ id: "Zapatos.Star", atlas: 0, x: 1921, y: 1003, width: 57, height: 93 }),
       TitleBorder: tx({ id: "Zapatos.TitleBorder", atlas: 1, x: 0, y: 1568, width: 766, height: 400 }),
       Title: tx({ id: "Zapatos.Title", atlas: 1, x: 483, y: 0, width: 672, height: 340 }),
     },

@@ -46,7 +46,7 @@ export function mxnFxBoilDisplacement(obj: DisplayObject, args: MxnBoilDisplacem
                 const seed = Rng.int(9999);
                 self
                     .step(() => {
-                        const time = seed + scene.ticker.ticks * args.rate;
+                        const time = Math.floor((seed + scene.ticker.ticks * args.rate) / 2) * 2;
                         displacementObj.position.at(0, 0).add(self, 1).add(time * 16, time * 16);
                     });
             }

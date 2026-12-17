@@ -1,8 +1,6 @@
 import { Container, DisplayObject, Sprite, Texture } from "pixi.js";
 import { Logger } from "../../lib/game-engine/logger";
 import { container } from "../../lib/pixi/container";
-import { scene } from "../globals";
-import { ogmoAddToLayer } from "./add-to-layer";
 
 export namespace OgmoFactory {
     export interface EntityBase<TValues = DefaultEntityValues> {
@@ -92,8 +90,6 @@ export namespace OgmoFactory {
             obj.visible = false;
         }
 
-        ogmoAddToLayer(obj, layerName);
-
         return obj as any;
     }
 
@@ -123,8 +119,6 @@ export namespace OgmoFactory {
             }
         }
 
-        ogmoAddToLayer(spr, layerName);
-
         return spr;
     }
 
@@ -140,15 +134,10 @@ export namespace OgmoFactory {
         }
         decalGroups.set(groupName, obj);
 
-        ogmoAddToLayer(obj, layerName);
-
         return obj;
     }
 
     export function applyLevel(level: OgmoFactory.Level) {
-        scene.level.width = level.width;
-        scene.level.height = level.height;
-        scene.style.backgroundTint = level.backgroundTint;
         decalGroups.clear();
     }
 }

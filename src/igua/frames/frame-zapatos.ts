@@ -1,4 +1,5 @@
 import { BLEND_MODES, Graphics, Sprite } from "pixi.js";
+import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { Tx } from "../../assets/textures";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { PseudoRng, Rng } from "../../lib/math/rng";
@@ -14,6 +15,7 @@ export function frameZapatos(rng: PseudoRng) {
             new Graphics()
                 .beginFill(0x5b44ad)
                 .drawRect(0, 0, 1920, 1080),
+            ...Object.values(Lvl.ZapatosGround()),
         )
             .coro(function* (self) {
                 while (true) {
@@ -23,8 +25,11 @@ export function frameZapatos(rng: PseudoRng) {
                 }
             })
             .zIndexed(-5),
-        Sprite.from(Tx.Zapatos.Background)
-            .tinted(0x0d1849)
+        container(
+            Sprite.from(Tx.Zapatos.Background)
+                .tinted(0x0d1849),
+            ...Object.values(Lvl.ZapatosSky()),
+        )
             .zIndexed(-4),
         Sprite.from(Tx.Zapatos.TitleBorder)
             .at(930, 609)
