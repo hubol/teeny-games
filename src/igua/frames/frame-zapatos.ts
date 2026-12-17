@@ -1,4 +1,4 @@
-import { Graphics, Sprite } from "pixi.js";
+import { BLEND_MODES, Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { PseudoRng, Rng } from "../../lib/math/rng";
@@ -12,7 +12,7 @@ export function frameZapatos(rng: PseudoRng) {
     return [
         container(
             new Graphics()
-                .beginFill(0x13103a)
+                .beginFill(0x5b44ad)
                 .drawRect(0, 0, 1920, 1080),
         )
             .coro(function* (self) {
@@ -22,10 +22,20 @@ export function frameZapatos(rng: PseudoRng) {
                     yield sleep(Rng.float(800, 1600));
                 }
             })
-            .zIndexed(-2),
+            .zIndexed(-5),
+        Sprite.from(Tx.Zapatos.Background)
+            .tinted(0x0d1849)
+            .zIndexed(-4),
+        Sprite.from(Tx.Zapatos.TitleBorder)
+            .at(930, 609)
+            .mixin(mxnFxBoilDisplacement, { rate: 0.1, scale: 20, mode: "smooth" })
+            .coro(function* (self) {
+                self.tint = 0xff0000;
+                yield () => Boolean(self.filters?.length);
+                self.filters![0].blendMode = BLEND_MODES.SUBTRACT;
+            }),
         Sprite.from(Tx.Zapatos.Title)
-            .at(980, 649)
-            .mixin(mxnFxBoilDisplacement, { rate: 0.2, scale: 4 }),
+            .at(980, 649),
         container()
             .coro(function* (self) {
                 while (true) {

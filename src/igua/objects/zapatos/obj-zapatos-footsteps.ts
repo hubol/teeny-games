@@ -48,6 +48,6 @@ export function objZapatosFootsteps() {
 function getOutOfBoundsPositions() {
     return Rng.shuffle([
         vnew(FrameConsts.width / 2 + Rng.intp() * (FrameConsts.width / 2 + 100), Rng.int(FrameConsts.height)),
-        vnew(Rng.int(FrameConsts.width), FrameConsts.height / 2 + Rng.intp() * (FrameConsts.height / 2 + 100)),
+        vnew(Rng.int(FrameConsts.width), FrameConsts.height / 2 + 1 * (FrameConsts.height / 2 + 100)),
     ]);
 }
