@@ -11,7 +11,7 @@ export function objCharacterMissile() {
             .anchored(0.5, 0.5)
             .at(12, 12)
             .step(self => {
-                self.angle = Math.round(self.x / 3) * 45;
+                self.angle = Math.round(self.parent.x / 30) * 45;
             }),
         Sprite.from(txMissileHighlight)
             .step(self => {
