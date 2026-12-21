@@ -1,6 +1,7 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
+import { interp, interpv } from "../../lib/game-engine/routines/interp";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { vdir } from "../../lib/math/vector";
@@ -44,11 +45,17 @@ export function objCole() {
                 .show(floorObj);
 
             while (true) {
-                yield sleep(1000);
-                objMissile()
+                yield () => !Mouse.isDown;
+                yield () => Mouse.isDown;
+                coleObj.texture = Tx.Characters.ColePleasure;
+                const missileObj = objMissile()
                     .at(coleObj)
-                    .show(coleObj.parent)
+                    .show(coleObj.parent);
+                yield interp(coleObj.pivot, "y").to(20).over(200);
+                missileObj
                     .objMissile.speed.at(vnew(Mouse).add(coleObj, -1).normalize().scale(8));
+                coleObj.texture = Tx.Characters.Cole;
+                yield interp(coleObj.pivot, "y").to(0).over(300);
             }
         });
 }
