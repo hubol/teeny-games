@@ -1,6 +1,7 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
+import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Rng } from "../../lib/math/rng";
 import { vdir } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
@@ -10,6 +11,7 @@ import { range } from "../../lib/range";
 import { ZIndex } from "../core/scene/z-index";
 import { Mouse, scene } from "../globals";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { objMissile } from "./obj-missile";
 import { objWhore } from "./obj-whore";
 
 const v = vnew();
@@ -40,6 +42,14 @@ export function objCole() {
                 .mixin(mxnFxFlip)
                 .step(self => self.at(Mouse))
                 .show(floorObj);
+
+            while (true) {
+                yield sleep(1000);
+                objMissile()
+                    .at(coleObj)
+                    .show(coleObj.parent)
+                    .objMissile.speed.at(vnew(Mouse).add(coleObj, -1).normalize().scale(8));
+            }
         });
 }
 
