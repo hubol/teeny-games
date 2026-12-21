@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 7 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 11 }];
 
 interface TxData {
   id: string;
@@ -13,16 +13,22 @@ interface TxData {
 
 function txs<T>(tx: (data: TxData) => T) {
   return {
+    Characters: {
+      Cole: tx({ id: "Characters.Cole", atlas: 0, x: 950, y: 79, width: 69, height: 72 }),
+      Hubol: tx({ id: "Characters.Hubol", atlas: 0, x: 950, y: 0, width: 69, height: 78 }),
+      Whore: tx({ id: "Characters.Whore", atlas: 0, x: 641, y: 373, width: 138, height: 61 }),
+    },
     Font: {
-      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 309, y: 70, width: 128, height: 8 }),
-      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 309, y: 0, width: 160, height: 34 }),
-      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 309, y: 35, width: 160, height: 34 }),
-      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 309, y: 124, width: 102, height: 24 }),
-      GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 0, y: 209, width: 256, height: 128 }),
-      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 0, y: 0, width: 308, height: 208 }),
+      Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 780, y: 373, width: 128, height: 8 }),
+      ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 641, y: 338, width: 160, height: 34 }),
+      Erotix: tx({ id: "Font.Erotix", atlas: 0, x: 802, y: 338, width: 160, height: 34 }),
+      Flaccid: tx({ id: "Font.Flaccid", atlas: 0, x: 898, y: 209, width: 102, height: 24 }),
+      GoodBoy: tx({ id: "Font.GoodBoy", atlas: 0, x: 641, y: 209, width: 256, height: 128 }),
+      OldMaiden: tx({ id: "Font.OldMaiden", atlas: 0, x: 641, y: 0, width: 308, height: 208 }),
     },
     Overlay: {
-      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 309, y: 79, width: 108, height: 44 }),
+      Frame: tx({ id: "Overlay.Frame", atlas: 0, x: 0, y: 0, width: 640, height: 440 }),
+      WarningError: tx({ id: "Overlay.WarningError", atlas: 0, x: 909, y: 373, width: 108, height: 44 }),
     },
   };
 }

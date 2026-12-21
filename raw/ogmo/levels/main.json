@@ -1,0 +1,146 @@
+{
+  "ogmoVersion": "3.4.0-hubol",
+  "width": 640,
+  "height": 440,
+  "offsetX": 0,
+  "offsetY": 0,
+  "backgroundColor": "#97c165",
+  "values": {"Terrain Color": "#000000"},
+  "layers": [
+    {
+      "name": "MarkerEntities",
+      "_eid": "73166939",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 80,
+      "gridCellsY": 55,
+      "entities": [
+        {
+          "name": "Marker",
+          "id": 0,
+          "_eid": "73148747",
+          "x": 320,
+          "y": 220,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#00ff00",
+          "values": {"name": "ColeMarker", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 1,
+          "_eid": "73148747",
+          "x": 424,
+          "y": 220,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 2,
+          "_eid": "73148747",
+          "x": 216,
+          "y": 220,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 3,
+          "_eid": "73148747",
+          "x": 272,
+          "y": 180,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 4,
+          "_eid": "73148747",
+          "x": 368,
+          "y": 180,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 5,
+          "_eid": "73148747",
+          "x": 272,
+          "y": 260,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 6,
+          "_eid": "73148747",
+          "x": 368,
+          "y": 260,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        }
+      ]
+    },
+    {
+      "name": "RegionEntities",
+      "_eid": "01831167",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 80,
+      "gridCellsY": 55,
+      "entities": []
+    },
+    {
+      "name": "FrontDecals",
+      "_eid": "17577176",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 80,
+      "gridCellsY": 55,
+      "decals": [],
+      "folder": "../textures"
+    },
+    {
+      "name": "Entities",
+      "_eid": "93086020",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 80,
+      "gridCellsY": 55,
+      "entities": []
+    },
+    {
+      "name": "BackDecals",
+      "_eid": "64691217",
+      "offsetX": 0,
+      "offsetY": 0,
+      "gridCellWidth": 8,
+      "gridCellHeight": 8,
+      "gridCellsX": 80,
+      "gridCellsY": 55,
+      "decals": [],
+      "folder": "../textures"
+    }
+  ]
+}
