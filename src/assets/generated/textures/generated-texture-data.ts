@@ -1,6 +1,6 @@
 // This file is generated
 
-const atlases = [{ url: require("./atlas0.png"), texturesCount: 11 }];
+const atlases = [{ url: require("./atlas0.png"), texturesCount: 14 }];
 
 interface TxData {
   id: string;
@@ -13,11 +13,14 @@ interface TxData {
 
 function txs<T>(tx: (data: TxData) => T) {
   return {
+    Arrow: tx({ id: "Arrow", atlas: 0, x: 963, y: 234, width: 43, height: 28 }),
     Characters: {
       Cole: tx({ id: "Characters.Cole", atlas: 0, x: 950, y: 79, width: 69, height: 72 }),
       Hubol: tx({ id: "Characters.Hubol", atlas: 0, x: 950, y: 0, width: 69, height: 78 }),
       Whore: tx({ id: "Characters.Whore", atlas: 0, x: 641, y: 373, width: 138, height: 61 }),
     },
+    CursorInner: tx({ id: "CursorInner", atlas: 0, x: 1007, y: 152, width: 16, height: 16 }),
+    Cursor: tx({ id: "Cursor", atlas: 0, x: 950, y: 152, width: 30, height: 30 }),
     Font: {
       Diggit: tx({ id: "Font.Diggit", atlas: 0, x: 780, y: 373, width: 128, height: 8 }),
       ErotixLight: tx({ id: "Font.ErotixLight", atlas: 0, x: 641, y: 338, width: 160, height: 34 }),

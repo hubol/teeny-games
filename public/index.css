@@ -11,12 +11,14 @@ html {
     --loading-color: #1EAA56;
 }
 
+html:has(#game_canvas) {
+    cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABDSURBVDhPY6AUMEJpMPgPBFAmXsAIBFAmAxOUJhuATSLWZnQAcgnFLhg1YDAYQFY6oH5KhAFCLkG2GQYodgGFgIEBAB62EBnqn70dAAAAAElFTkSuQmCC") 8 8, pointer;
+}
+
 #game_canvas {
     /* see: http://jsfiddle.net/namuol/VAXrL/1459/ */
     image-rendering: -moz-crisp-edges;
     image-rendering: pixelated;
-
-    cursor: none;
 }
 
 #fatal_error {

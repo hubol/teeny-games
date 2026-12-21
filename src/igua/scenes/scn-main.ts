@@ -1,6 +1,6 @@
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
-import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
+import { ZIndex } from "../core/scene/z-index";
 import { renderer } from "../current-pixi-renderer";
 import { objCole } from "../objects/obj-cole";
 import { objHubol } from "../objects/obj-hubol";
@@ -16,6 +16,7 @@ export function scnMain() {
                 child.zIndex = child.y;
             }
         })
+        .zIndexed(ZIndex.GameplayEntities)
         .show();
 
     objCole()
