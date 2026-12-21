@@ -5,7 +5,7 @@ import { objOverlayWarning } from "./obj-overlay-warning";
 
 export function objOverlay() {
     return container(
-        Sprite.from(Tx.Overlay.Frame).tinted(0x000000),
+        Sprite.from(Tx.Overlay.Frame).tinted(0x1E0056),
         objOverlayWarning(),
     );
 }
