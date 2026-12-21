@@ -1,13 +1,16 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
+import { Instances } from "../../lib/game-engine/instances";
 import { Rng } from "../../lib/math/rng";
 import { vdir } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
+import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { range } from "../../lib/range";
 import { ZIndex } from "../core/scene/z-index";
 import { Mouse, scene } from "../globals";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { objWhore } from "./obj-whore";
 
 const v = vnew();
 
@@ -60,12 +63,21 @@ function objColeAimingArrow() {
     const b1 = Rng.float(Math.PI * 2);
 
     const spriteObj = Sprite.from(Tx.Arrow);
+    const collisionObjs = [
+        new Graphics().beginFill(0xff0000).drawCircle(-14, 0, 14),
+        new Graphics().beginFill(0xff0000).drawCircle(14, 0, 14),
+    ]
+        .map(obj => obj.invisible());
     return container(
         spriteObj
             .anchored(0.5, 0.5)
             .scaled(1, Rng.intp()),
+        ...collisionObjs,
     )
+        .collisionShape(CollisionShape.DisplayObjects, collisionObjs)
         .step(self => {
+            spriteObj.tint = self.collidesOne(Instances(objWhore)) ? 0xff6e9e : 0x1EAA56;
+
             if (Rng.float() > 0.9) {
                 spriteObj.scale.y *= -1;
             }
