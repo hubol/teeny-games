@@ -14,7 +14,9 @@ const [txDefault, txInjured] = Tx.Characters.Whore.split({ count: 2 });
 
 export function objWhore() {
     const damageSourceObjs = new WeakSet<DisplayObject>();
+    let health = 5;
     let isHoldingHubol = false;
+    let injuredFramesCount = -1;
 
     const api = {
         get isHoldingHubol() {
@@ -25,7 +27,14 @@ export function objWhore() {
                 return;
             }
 
-            // TODO take damage and then die
+            damageSourceObjs.add(damageObj);
+            health -= amount;
+
+            if (health > 0) {
+                injuredFramesCount = 15;
+                return;
+            }
+
             if (isHoldingHubol) {
                 isHoldingHubol = false;
                 objHubol()
@@ -33,14 +42,16 @@ export function objWhore() {
                     .show(obj.parent);
             }
             obj.destroy();
-            damageSourceObjs.add(damageObj);
         },
     };
 
     const obj = container(
         Sprite.from(txDefault)
             .anchored(0.5, 1)
-            .mixin(mxnFxFlip),
+            .mixin(mxnFxFlip)
+            .step(self => {
+                self.texture = injuredFramesCount > 0 ? txInjured : txDefault;
+            }),
         Sprite.from(Tx.Characters.HubolMini)
             .anchored(0.5, 1)
             .mixin(mxnFxFlip)
@@ -60,6 +71,10 @@ export function objWhore() {
 
             self
                 .step(() => {
+                    if (injuredFramesCount-- > 0) {
+                        return;
+                    }
+
                     if (isHoldingHubol) {
                         self.moveTowards(startingPosition, Rng.float());
                         if (vequals(self, startingPosition)) {

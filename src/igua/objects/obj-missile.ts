@@ -1,4 +1,5 @@
 import { Instances } from "../../lib/game-engine/instances";
+import { Integer } from "../../lib/math/number-alias-types";
 import { distance } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
 import { renderer } from "../current-pixi-renderer";
@@ -7,7 +8,7 @@ import { objWhore } from "./obj-whore";
 
 const centerPosition = vnew(renderer.width / 2, renderer.height / 2);
 
-export function objMissile() {
+export function objMissile(damage: Integer) {
     const api = {
         speed: vnew(),
     };
@@ -21,7 +22,7 @@ export function objMissile() {
             }
 
             for (const whoreObj of self.collidesAll(Instances(objWhore))) {
-                whoreObj.objWhore.takeDamage(self, 1);
+                whoreObj.objWhore.takeDamage(self, damage);
             }
 
             self.add(api.speed);

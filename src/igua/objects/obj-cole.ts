@@ -1,8 +1,8 @@
 import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
-import { interp, interpv } from "../../lib/game-engine/routines/interp";
-import { sleep } from "../../lib/game-engine/routines/sleep";
+import { interp } from "../../lib/game-engine/routines/interp";
+import { nlerp } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vdir } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
@@ -10,8 +10,10 @@ import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { range } from "../../lib/range";
 import { ZIndex } from "../core/scene/z-index";
+import { renderer } from "../current-pixi-renderer";
 import { Mouse, scene } from "../globals";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { objColon } from "./obj-colon";
 import { objMissile } from "./obj-missile";
 import { objWhore } from "./obj-whore";
 
@@ -47,9 +49,22 @@ export function objCole() {
             while (true) {
                 yield () => !Mouse.isDown;
                 yield () => Mouse.isDown;
+                // const colonObj = objColon()
+                //     .at(0, renderer.height - 76)
+                //     .show();
+                // yield () => !colonObj.objColon.isActive;
                 coleObj.texture = Tx.Characters.ColePleasure;
-                const missileObj = objMissile()
+
+                // const score = colonObj.objColon.score;
+                // const scale = nlerp(1, 2, score / 5);
+                // const damage = 1 + score;
+
+                const scale = 1;
+                const damage = 5;
+
+                const missileObj = objMissile(damage)
                     .at(coleObj)
+                    .scaled(scale, scale)
                     .show(coleObj.parent);
                 yield interp(coleObj.pivot, "y").to(20).over(200);
                 missileObj
