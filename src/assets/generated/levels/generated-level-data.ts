@@ -25,6 +25,29 @@ export const Lvl = {
       Marker_3: e(r["Marker"], { x: 272, y: 64, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
     };
   },
+  ZanyBack: (): LvlType.ZanyBack => {
+    applyLevel({ width: 1920, height: 1080, backgroundTint: 0x408000 });
+    return {
+      ZanySwirl: d(Tx.Zany.Swirl, { x: 1644, y: 178, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_1: d(Tx.Zany.Swirl, { x: 1871, y: 555, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_2: d(Tx.Zany.Swirl, { x: 1596, y: 837, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_3: d(Tx.Zany.Swirl, { x: 1044, y: 1005, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_4: d(Tx.Zany.Swirl, { x: 482, y: 856, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_5: d(Tx.Zany.Swirl, { x: 194, y: 976, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_6: d(Tx.Zany.Swirl, { x: 122, y: 600, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+      ZanySwirl_7: d(Tx.Zany.Swirl, { x: 250, y: 232, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.7, originY: 0.4, tint: 0xffffff }, "FrontDecals"),
+    };
+  },
+  ZanyFront: (): LvlType.ZanyFront => {
+    applyLevel({ width: 1920, height: 1080, backgroundTint: 0x408000 });
+    return {
+      LettersGroup: dg(362, 146, "LettersGroup", "FrontDecals"),
+      ZanyZ: d(Tx.Zany.Z, { x: 362, y: 304, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, groupName: "LettersGroup", tint: 0xffffff }, "FrontDecals"),
+      ZanyA: d(Tx.Zany.A, { x: 613, y: 179, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, groupName: "LettersGroup", tint: 0xffffff }, "FrontDecals"),
+      ZanyN: d(Tx.Zany.N, { x: 851, y: 146, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, groupName: "LettersGroup", tint: 0xffffff }, "FrontDecals"),
+      ZanyY: d(Tx.Zany.Y, { x: 1126, y: 170, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, groupName: "LettersGroup", tint: 0xffffff }, "FrontDecals"),
+    };
+  },
   ZapatosGround: (): LvlType.ZapatosGround => {
     applyLevel({ width: 1920, height: 1080, backgroundTint: 0x5b44ad });
     return {
@@ -98,6 +121,23 @@ export namespace LvlType {
     Marker_1: ReturnType<(typeof r)["Marker"]>;
     Marker_2: ReturnType<(typeof r)["Marker"]>;
     Marker_3: ReturnType<(typeof r)["Marker"]>;
+  };
+  export type ZanyBack = {
+    ZanySwirl: Sprite;
+    ZanySwirl_1: Sprite;
+    ZanySwirl_2: Sprite;
+    ZanySwirl_3: Sprite;
+    ZanySwirl_4: Sprite;
+    ZanySwirl_5: Sprite;
+    ZanySwirl_6: Sprite;
+    ZanySwirl_7: Sprite;
+  };
+  export type ZanyFront = {
+    LettersGroup: Container<Sprite>;
+    ZanyZ: Sprite;
+    ZanyA: Sprite;
+    ZanyN: Sprite;
+    ZanyY: Sprite;
   };
   export type ZapatosGround = {
     ZapatosGrassLarge: Sprite;
