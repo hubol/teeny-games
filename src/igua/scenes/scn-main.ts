@@ -7,6 +7,7 @@ import { renderer } from "../current-pixi-renderer";
 import { scene } from "../globals";
 import { objCole } from "../objects/obj-cole";
 import { objHubol } from "../objects/obj-hubol";
+import { objJLube } from "../objects/obj-j-lube";
 import { objWhore, WhoreVariant } from "../objects/obj-whore";
 import { Search } from "../utils/search";
 
@@ -22,49 +23,68 @@ export function scnMain() {
 
     container()
         .coro(function* () {
-            const generator = createWhoreGenerator();
+            const generator = createSpawnCommandGenerator();
             while (true) {
                 const next = generator.next();
                 if (next.done) {
                     return;
                 }
 
-                const command = next.value;
+                const { sleepMs, spawn } = next.value;
 
-                const v = Rng.vunit().scale(renderer.width / 2, renderer.height / 2);
-                objWhore(command.spawn)
-                    .at(renderer.width / 2, renderer.height / 2)
-                    .add(v)
-                    .show(scene.gameplayStage);
-                yield sleep(command.sleepMs);
+                const v = Rng
+                    .vunit()
+                    .scale(renderer.width / 2, renderer.height / 2)
+                    .add(renderer.width / 2, renderer.height / 2);
+
+                if (spawn === "j_lube") {
+                    objJLube()
+                        .at(v)
+                        .show(scene.gameplayStage);
+                }
+                else {
+                    objWhore(spawn)
+                        .at(v)
+                        .show(scene.gameplayStage);
+                }
+
+                yield sleep(sleepMs);
             }
         })
         .show();
 }
 
-function* createWhoreGenerator(): Generator<SpawnCommand> {
-    const variantIdGenerator = createWhoreVariantIdGenerator();
+function* createSpawnCommandGenerator(): Generator<SpawnCommand> {
+    const variantIdGenerator = createSpawnGeneartor();
 
-    function getVariantId(): WhoreVariant.Id {
+    function getSpawn(): Spawn {
         const next = variantIdGenerator.next();
         return next.done ? "common" : next.value;
     }
 
     for (let sleepMs = 2000; sleepMs >= 400; sleepMs -= 66) {
-        yield { sleepMs, spawn: getVariantId() };
+        yield { sleepMs, spawn: getSpawn() };
     }
     for (let sleepMs = 400;; sleepMs -= 5) {
-        yield { sleepMs: Math.max(200, sleepMs), spawn: getVariantId() };
+        yield { sleepMs: Math.max(200, sleepMs), spawn: getSpawn() };
     }
 }
 
-function* createWhoreVariantIdGenerator(): Generator<WhoreVariant.Id> {
+function* createSpawnGeneartor(): Generator<Spawn> {
     for (let i = 0;; i++) {
-        yield i % 16 === 15 ? "big" : "common";
+        if (i % 20 === 4) {
+            yield "j_lube";
+        }
+        if (i % 16 === 15) {
+            yield "big";
+        }
+        yield "common";
     }
 }
+
+type Spawn = WhoreVariant.Id | "j_lube";
 
 interface SpawnCommand {
     sleepMs: Integer;
-    spawn: WhoreVariant.Id;
+    spawn: Spawn;
 }

@@ -5,9 +5,10 @@ import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { vequals } from "../../lib/math/vector";
-import { VectorSimple, vnew } from "../../lib/math/vector-type";
+import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { Search } from "../utils/search";
 import { objHubol } from "./obj-hubol";
 import { objSpriteShattered } from "./obj-sprite-shattered";
@@ -23,7 +24,7 @@ export namespace WhoreVariant {
     export const manifest = {
         common: {
             txs: Tx.Characters.Whore.split({ count: 2 }),
-            health: 1,
+            health: 3,
         },
         big: {
             txs: Tx.Characters.WhoreLarge.split({ count: 2 }),
@@ -48,32 +49,6 @@ export function objWhore(id: WhoreVariant.Id) {
         get isHoldingHubol() {
             return isHoldingHubol;
         },
-        takeDamage(damageObj: DisplayObject, impactSpeed: VectorSimple, amount: Integer) {
-            if (damageSourceObjs.has(damageObj)) {
-                return;
-            }
-
-            damageSourceObjs.add(damageObj);
-            health -= amount;
-
-            if (health > 0) {
-                recoilSpeed.at(impactSpeed);
-                return;
-            }
-
-            if (isHoldingHubol) {
-                isHoldingHubol = false;
-                objHubol()
-                    .at(obj)
-                    .show(obj.parent);
-            }
-
-            objSpriteShattered(txDefault)
-                .at(obj)
-                .pivoted(txDefault.width / 2, txDefault.height)
-                .show(obj.parent);
-            obj.destroy();
-        },
     };
 
     const obj = container(
@@ -92,8 +67,36 @@ export function objWhore(id: WhoreVariant.Id) {
 
     return obj
         .merge({ objWhore: api })
-        .track(objWhore)
         .scaled(1, 0.5)
+        .mixin(mxnMissileTarget)
+        .coro(function* (self) {
+            self.mxnMissileTarget.takeDamage = (damageObj, impactSpeed, amount) => {
+                if (damageSourceObjs.has(damageObj)) {
+                    return;
+                }
+
+                damageSourceObjs.add(damageObj);
+                health -= amount;
+
+                if (health > 0) {
+                    recoilSpeed.at(impactSpeed);
+                    return;
+                }
+
+                if (isHoldingHubol) {
+                    isHoldingHubol = false;
+                    objHubol()
+                        .at(obj)
+                        .show(obj.parent);
+                }
+
+                objSpriteShattered(txDefault)
+                    .at(obj)
+                    .pivoted(txDefault.width / 2, txDefault.height)
+                    .show(obj.parent);
+                obj.destroy();
+            };
+        })
         .coro(function* (self) {
             const startingPosition = self.vcpy();
 

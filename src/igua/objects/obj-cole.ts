@@ -2,7 +2,6 @@ import { Graphics, Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { interp } from "../../lib/game-engine/routines/interp";
-import { nlerp } from "../../lib/math/number";
 import { Rng } from "../../lib/math/rng";
 import { vdir } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
@@ -10,19 +9,22 @@ import { CollisionShape } from "../../lib/pixi/collision";
 import { container } from "../../lib/pixi/container";
 import { range } from "../../lib/range";
 import { ZIndex } from "../core/scene/z-index";
-import { renderer } from "../current-pixi-renderer";
 import { Mouse, scene } from "../globals";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
-import { objColon } from "./obj-colon";
 import { objMissile } from "./obj-missile";
 import { objWhore } from "./obj-whore";
 
 const v = vnew();
 
 export function objCole() {
+    const api = {
+        damage: 1,
+    };
+
     return Sprite.from(Tx.Characters.Cole)
         .anchored(0.5, 1)
         .mixin(mxnFxFlip)
+        .merge({ objCole: api })
         .coro(function* (coleObj) {
             const floorObj = container()
                 .step(self => {
@@ -60,9 +62,7 @@ export function objCole() {
                 // const damage = 1 + score;
 
                 const scale = 1;
-                const damage = 5;
-
-                const missileObj = objMissile(damage)
+                const missileObj = objMissile(api.damage)
                     .at(coleObj)
                     .scaled(scale, scale)
                     .show(coleObj.parent);
@@ -72,7 +72,8 @@ export function objCole() {
                 coleObj.texture = Tx.Characters.Cole;
                 yield interp(coleObj.pivot, "y").to(0).over(300);
             }
-        });
+        })
+        .track(objCole);
 }
 
 function objColeAiming() {
