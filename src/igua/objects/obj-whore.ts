@@ -10,6 +10,7 @@ import { container } from "../../lib/pixi/container";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
 import { Search } from "../utils/search";
 import { objHubol } from "./obj-hubol";
+import { objSpriteShattered } from "./obj-sprite-shattered";
 
 const zero = vnew();
 
@@ -17,7 +18,7 @@ const [txDefault, txInjured] = Tx.Characters.Whore.split({ count: 2 });
 
 export function objWhore() {
     const damageSourceObjs = new WeakSet<DisplayObject>();
-    let health = 6;
+    let health = 3;
     let isHoldingHubol = false;
 
     const recoilSpeed = vnew();
@@ -45,6 +46,11 @@ export function objWhore() {
                     .at(obj)
                     .show(obj.parent);
             }
+
+            objSpriteShattered(txDefault)
+                .at(obj)
+                .pivoted(txDefault.width / 2, txDefault.height)
+                .show(obj.parent);
             obj.destroy();
         },
     };
