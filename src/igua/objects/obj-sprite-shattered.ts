@@ -25,7 +25,6 @@ export function objSpriteShattered(tx: Texture) {
             for (let i = 0; i < self.children.length; i++) {
                 const speed = speeds[i];
                 const obj = self.children[i];
-                const piece = pieces[i];
 
                 obj.add(speed);
                 if (obj.y >= maxY) {
