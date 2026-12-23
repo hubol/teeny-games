@@ -29,7 +29,10 @@ export function objJLube() {
             self.moveTowards(coleObj, Rng.float());
             if (self.collides(coleObj)) {
                 coleObj.objCole.damage += 1;
-                // TODO FX
+                objSpriteShattered(self.texture, -0.5)
+                    .at(self)
+                    .pivoted(self.pivot)
+                    .show(self.parent);
                 self.destroy();
             }
         });

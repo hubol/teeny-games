@@ -11,8 +11,8 @@ import { range } from "../../lib/range";
 import { ZIndex } from "../core/scene/z-index";
 import { Mouse, scene } from "../globals";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { objMissile } from "./obj-missile";
-import { objWhore } from "./obj-whore";
 
 const v = vnew();
 
@@ -109,7 +109,7 @@ function objColeAimingArrow() {
     )
         .collisionShape(CollisionShape.DisplayObjects, collisionObjs)
         .step(self => {
-            spriteObj.tint = self.collidesOne(Instances(objWhore)) ? 0xff6e9e : 0x1EAA56;
+            spriteObj.tint = self.collidesOne(Instances(mxnMissileTarget)) ? 0xff6e9e : 0x1EAA56;
 
             if (Rng.float() > 0.9) {
                 spriteObj.scale.y *= -1;

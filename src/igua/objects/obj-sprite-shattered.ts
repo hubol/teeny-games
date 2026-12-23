@@ -13,7 +13,7 @@ interface ShatterPiece {
     y: Integer;
 }
 
-export function objSpriteShattered(tx: Texture) {
+export function objSpriteShattered(tx: Texture, gravity = 0.5) {
     const pieces = getShatterPieces(tx);
     const speeds = pieces.map(() => vnew(Rng.float(-1, 1), Rng.float(-0.5, 2)));
     const maxY = tx.height - size;
@@ -31,9 +31,7 @@ export function objSpriteShattered(tx: Texture) {
                     speed.at(0, 0);
                     obj.y = maxY;
                 }
-                else {
-                    speed.y += 0.5;
-                }
+                speed.y += gravity;
             }
         })
         .coro(function* (self) {
