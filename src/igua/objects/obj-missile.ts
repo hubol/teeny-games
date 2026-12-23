@@ -22,7 +22,7 @@ export function objMissile(damage: Integer) {
             }
 
             for (const whoreObj of self.collidesAll(Instances(objWhore))) {
-                whoreObj.objWhore.takeDamage(self, damage);
+                whoreObj.objWhore.takeDamage(self, api.speed, damage);
             }
 
             self.add(api.speed);

@@ -5,24 +5,28 @@ import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { vequals } from "../../lib/math/vector";
+import { VectorSimple, vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
 import { Search } from "../utils/search";
 import { objHubol } from "./obj-hubol";
 
+const zero = vnew();
+
 const [txDefault, txInjured] = Tx.Characters.Whore.split({ count: 2 });
 
 export function objWhore() {
     const damageSourceObjs = new WeakSet<DisplayObject>();
-    let health = 5;
+    let health = 6;
     let isHoldingHubol = false;
-    let injuredFramesCount = -1;
+
+    const recoilSpeed = vnew();
 
     const api = {
         get isHoldingHubol() {
             return isHoldingHubol;
         },
-        takeDamage(damageObj: DisplayObject, amount: Integer) {
+        takeDamage(damageObj: DisplayObject, impactSpeed: VectorSimple, amount: Integer) {
             if (damageSourceObjs.has(damageObj)) {
                 return;
             }
@@ -31,7 +35,7 @@ export function objWhore() {
             health -= amount;
 
             if (health > 0) {
-                injuredFramesCount = 15;
+                recoilSpeed.at(impactSpeed);
                 return;
             }
 
@@ -50,7 +54,7 @@ export function objWhore() {
             .anchored(0.5, 1)
             .mixin(mxnFxFlip)
             .step(self => {
-                self.texture = injuredFramesCount > 0 ? txInjured : txDefault;
+                self.texture = recoilSpeed.isZero ? txDefault : txInjured;
             }),
         Sprite.from(Tx.Characters.HubolMini)
             .anchored(0.5, 1)
@@ -71,7 +75,9 @@ export function objWhore() {
 
             self
                 .step(() => {
-                    if (injuredFramesCount-- > 0) {
+                    if (!recoilSpeed.isZero) {
+                        self.add(recoilSpeed);
+                        recoilSpeed.moveTowards(zero, 0.5);
                         return;
                     }
 
