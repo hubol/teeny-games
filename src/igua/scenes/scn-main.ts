@@ -7,7 +7,7 @@ import { renderer } from "../current-pixi-renderer";
 import { scene } from "../globals";
 import { objCole } from "../objects/obj-cole";
 import { objHubol } from "../objects/obj-hubol";
-import { objWhore } from "../objects/obj-whore";
+import { objWhore, WhoreVariant } from "../objects/obj-whore";
 import { Search } from "../utils/search";
 
 export function scnMain() {
@@ -32,7 +32,7 @@ export function scnMain() {
                 const command = next.value;
 
                 const v = Rng.vunit().scale(renderer.width / 2, renderer.height / 2);
-                objWhore()
+                objWhore(command.spawn)
                     .at(renderer.width / 2, renderer.height / 2)
                     .add(v)
                     .show(scene.gameplayStage);
@@ -43,15 +43,28 @@ export function scnMain() {
 }
 
 function* createWhoreGenerator(): Generator<SpawnCommand> {
+    const variantIdGenerator = createWhoreVariantIdGenerator();
+
+    function getVariantId(): WhoreVariant.Id {
+        const next = variantIdGenerator.next();
+        return next.done ? "common" : next.value;
+    }
+
     for (let sleepMs = 2000; sleepMs >= 400; sleepMs -= 66) {
-        yield { sleepMs, spawn: "whore" };
+        yield { sleepMs, spawn: getVariantId() };
     }
     for (let sleepMs = 400;; sleepMs -= 5) {
-        yield { sleepMs: Math.max(200, sleepMs), spawn: "whore" };
+        yield { sleepMs: Math.max(200, sleepMs), spawn: getVariantId() };
+    }
+}
+
+function* createWhoreVariantIdGenerator(): Generator<WhoreVariant.Id> {
+    for (let i = 0;; i++) {
+        yield i % 16 === 15 ? "big" : "common";
     }
 }
 
 interface SpawnCommand {
     sleepMs: Integer;
-    spawn: "whore";
+    spawn: WhoreVariant.Id;
 }

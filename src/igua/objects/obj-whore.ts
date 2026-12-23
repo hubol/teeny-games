@@ -1,4 +1,4 @@
-import { DisplayObject, Sprite } from "pixi.js";
+import { DisplayObject, Sprite, Texture } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -14,11 +14,32 @@ import { objSpriteShattered } from "./obj-sprite-shattered";
 
 const zero = vnew();
 
-const [txDefault, txInjured] = Tx.Characters.Whore.split({ count: 2 });
+export namespace WhoreVariant {
+    interface Model {
+        txs: Texture[];
+        health: Integer;
+    }
 
-export function objWhore() {
+    export const manifest = {
+        common: {
+            txs: Tx.Characters.Whore.split({ count: 2 }),
+            health: 1,
+        },
+        big: {
+            txs: Tx.Characters.WhoreLarge.split({ count: 2 }),
+            health: 13,
+        },
+    } satisfies Record<string, Model>;
+
+    export type Id = keyof typeof manifest;
+}
+
+export function objWhore(id: WhoreVariant.Id) {
+    const variant = WhoreVariant.manifest[id];
+    const [txDefault, txInjured] = variant.txs;
+
     const damageSourceObjs = new WeakSet<DisplayObject>();
-    let health = 3;
+    let health = variant.health;
     let isHoldingHubol = false;
 
     const recoilSpeed = vnew();
@@ -65,7 +86,7 @@ export function objWhore() {
         Sprite.from(Tx.Characters.HubolMini)
             .anchored(0.5, 1)
             .mixin(mxnFxFlip)
-            .at(0, -55)
+            .at(0, -txDefault.height + 6)
             .step(self => self.visible = isHoldingHubol),
     );
 
