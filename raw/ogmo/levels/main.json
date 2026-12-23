@@ -4,8 +4,8 @@
   "height": 440,
   "offsetX": 0,
   "offsetY": 0,
-  "backgroundColor": "#97c165",
   "values": {"Terrain Color": "#000000"},
+  "backgroundColor": "#97c165",
   "layers": [
     {
       "name": "MarkerEntities",
@@ -19,9 +19,20 @@
       "entities": [
         {
           "name": "Marker",
-          "id": 0,
+          "id": 4,
           "_eid": "73148747",
-          "x": 320,
+          "x": 284,
+          "y": 220,
+          "originX": 8,
+          "originY": 8,
+          "tint": "#ffff00",
+          "values": {"name": "", "depth": 0}
+        },
+        {
+          "name": "Marker",
+          "id": 7,
+          "_eid": "73148747",
+          "x": 356,
           "y": 220,
           "originX": 8,
           "originY": 8,
@@ -30,68 +41,13 @@
         },
         {
           "name": "Marker",
-          "id": 1,
+          "id": 8,
           "_eid": "73148747",
-          "x": 424,
+          "x": 320,
           "y": 220,
           "originX": 8,
           "originY": 8,
-          "tint": "#ffff00",
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "Marker",
-          "id": 2,
-          "_eid": "73148747",
-          "x": 216,
-          "y": 220,
-          "originX": 8,
-          "originY": 8,
-          "tint": "#ffff00",
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "Marker",
-          "id": 3,
-          "_eid": "73148747",
-          "x": 272,
-          "y": 180,
-          "originX": 8,
-          "originY": 8,
-          "tint": "#ffff00",
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "Marker",
-          "id": 4,
-          "_eid": "73148747",
-          "x": 368,
-          "y": 180,
-          "originX": 8,
-          "originY": 8,
-          "tint": "#ffff00",
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "Marker",
-          "id": 5,
-          "_eid": "73148747",
-          "x": 272,
-          "y": 260,
-          "originX": 8,
-          "originY": 8,
-          "tint": "#ffff00",
-          "values": {"name": "", "depth": 0}
-        },
-        {
-          "name": "Marker",
-          "id": 6,
-          "_eid": "73148747",
-          "x": 368,
-          "y": 260,
-          "originX": 8,
-          "originY": 8,
-          "tint": "#ffff00",
+          "tint": "#00ff00",
           "values": {"name": "", "depth": 0}
         }
       ]

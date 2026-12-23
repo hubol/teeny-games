@@ -11,15 +11,7 @@ const { createEntity: e, createDecal: d, applyLevel, createDecalGroup: dg } = Og
 export const Lvl = {
   Main: (): LvlType.Main => {
     applyLevel({ width: 640, height: 440, backgroundTint: 0x97c165 });
-    return {
-      ColeMarker: e(r["Marker"], { x: 320, y: 220, values: { name: "ColeMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
-      Marker: e(r["Marker"], { x: 424, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-      Marker_1: e(r["Marker"], { x: 216, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-      Marker_2: e(r["Marker"], { x: 272, y: 180, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-      Marker_3: e(r["Marker"], { x: 368, y: 180, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-      Marker_4: e(r["Marker"], { x: 272, y: 260, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-      Marker_5: e(r["Marker"], { x: 368, y: 260, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
-    };
+    return { Marker: e(r["Marker"], { x: 284, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"), ColeMarker: e(r["Marker"], { x: 356, y: 220, values: { name: "ColeMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"), Marker_1: e(r["Marker"], { x: 320, y: 220, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities") };
   },
   Placeholder: (): LvlType.Placeholder => {
     applyLevel({ width: 500, height: 280, backgroundTint: 0x408000 });
@@ -41,13 +33,9 @@ export const Lvl = {
 
 export namespace LvlType {
   export type Main = {
-    ColeMarker: ReturnType<(typeof r)["Marker"]>;
     Marker: ReturnType<(typeof r)["Marker"]>;
+    ColeMarker: ReturnType<(typeof r)["Marker"]>;
     Marker_1: ReturnType<(typeof r)["Marker"]>;
-    Marker_2: ReturnType<(typeof r)["Marker"]>;
-    Marker_3: ReturnType<(typeof r)["Marker"]>;
-    Marker_4: ReturnType<(typeof r)["Marker"]>;
-    Marker_5: ReturnType<(typeof r)["Marker"]>;
   };
   export type Placeholder = {
     FontFlaccid: Sprite;

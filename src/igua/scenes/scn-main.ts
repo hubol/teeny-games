@@ -1,5 +1,6 @@
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { sleep } from "../../lib/game-engine/routines/sleep";
+import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
@@ -10,10 +11,10 @@ import { objWhore } from "../objects/obj-whore";
 import { Search } from "../utils/search";
 
 export function scnMain() {
-    Lvl.Main();
+    const lvl = Lvl.Main();
 
     objCole()
-        .at(renderer.width / 2, renderer.height / 2)
+        .at(lvl.ColeMarker)
         .show(scene.gameplayStage);
 
     Search.findMarkers(0xffff00)
@@ -21,14 +22,36 @@ export function scnMain() {
 
     container()
         .coro(function* () {
-            for (let i = 0;; i++) {
+            const generator = createWhoreGenerator();
+            while (true) {
+                const next = generator.next();
+                if (next.done) {
+                    return;
+                }
+
+                const command = next.value;
+
                 const v = Rng.vunit().scale(renderer.width / 2, renderer.height / 2);
                 objWhore()
                     .at(renderer.width / 2, renderer.height / 2)
                     .add(v)
                     .show(scene.gameplayStage);
-                yield sleep(Math.max(100, 2000 - i * 66));
+                yield sleep(command.sleepMs);
             }
         })
         .show();
+}
+
+function* createWhoreGenerator(): Generator<SpawnCommand> {
+    for (let sleepMs = 2000; sleepMs >= 400; sleepMs -= 66) {
+        yield { sleepMs, spawn: "whore" };
+    }
+    for (let sleepMs = 400;; sleepMs -= 5) {
+        yield { sleepMs: Math.max(200, sleepMs), spawn: "whore" };
+    }
+}
+
+interface SpawnCommand {
+    sleepMs: Integer;
+    spawn: "whore";
 }
