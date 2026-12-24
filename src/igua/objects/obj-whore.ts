@@ -8,6 +8,7 @@ import { vequals } from "../../lib/math/vector";
 import { vnew } from "../../lib/math/vector-type";
 import { container } from "../../lib/pixi/container";
 import { mxnFxFlip } from "../mixins/mxn-fx-flip";
+import { mxnHubol } from "../mixins/mxn-hubol";
 import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { Search } from "../utils/search";
 import { objHubol } from "./obj-hubol";
@@ -61,6 +62,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
         Sprite.from(Tx.Characters.HubolMini)
             .anchored(0.5, 1)
             .mixin(mxnFxFlip)
+            .mixin(mxnHubol, Tx.Characters.HubolMiniSpeak)
             .at(0, -txDefault.height + 6)
             .step(self => self.visible = isHoldingHubol),
     );

@@ -5,6 +5,7 @@ import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
 import { renderer } from "../current-pixi-renderer";
 import { scene } from "../globals";
+import { mxnHubol } from "../mixins/mxn-hubol";
 import { objCole } from "../objects/obj-cole";
 import { objHubol } from "../objects/obj-hubol";
 import { objJLube } from "../objects/obj-j-lube";
@@ -23,6 +24,10 @@ export function scnMain() {
 
     container()
         .coro(function* () {
+            yield sleep(1000);
+            yield mxnHubol.speak("Intro");
+
+            mxnHubol.speak("HereTheyCome");
             const generator = createSpawnCommandGenerator();
             while (true) {
                 const next = generator.next();
