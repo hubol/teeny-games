@@ -1,4 +1,5 @@
 import { DisplayObject, Sprite, Texture } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { sleep } from "../../lib/game-engine/routines/sleep";
@@ -76,6 +77,8 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                 if (damageSourceObjs.has(damageObj)) {
                     return;
                 }
+
+                self.play(Sfx.Damage.rate(0.8, 1.2));
 
                 damageSourceObjs.add(damageObj);
                 health -= amount;

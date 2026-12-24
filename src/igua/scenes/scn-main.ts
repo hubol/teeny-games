@@ -47,6 +47,7 @@ export function scnMain() {
                         );
                         for (const messageId of messageIds) {
                             yield sleep(Rng.int(4000, 8000));
+                            yield () => !mxnHubol.isSpeaking();
                             yield mxnHubol.speak(messageId, 2);
                         }
                     }
@@ -68,9 +69,6 @@ export function scnMain() {
                     .add(renderer.width / 2, renderer.height / 2);
 
                 if (spawn.kind === "j_lube") {
-                    if (Rng.bool()) {
-                        mxnHubol.speak("JlubeInfo", 1);
-                    }
                     objJLube()
                         .at(v)
                         .show(scene.gameplayStage);

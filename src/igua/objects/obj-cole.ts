@@ -1,4 +1,5 @@
 import { Graphics, Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { interp } from "../../lib/game-engine/routines/interp";
@@ -61,12 +62,14 @@ export function objCole() {
                 // const scale = nlerp(1, 2, score / 5);
                 // const damage = 1 + score;
 
+                coleObj.play(Sfx.Charge.rate(0.95, 1.05));
                 const scale = 1;
                 const missileObj = objMissile(api.damage)
                     .at(coleObj)
                     .scaled(scale, scale)
                     .show(coleObj.parent);
                 yield interp(coleObj.pivot, "y").to(20).over(200);
+                coleObj.play(Sfx.Launch.rate(0.95, 1.05));
                 missileObj
                     .objMissile.speed.at(vnew(Mouse).add(coleObj, -1).normalize().scale(8));
                 coleObj.texture = Tx.Characters.Cole;

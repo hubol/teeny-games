@@ -44,6 +44,9 @@ function objHubolDialog() {
                 ended: () => sfxInstance.ended,
             };
         },
+        get isSpeaking() {
+            return currentSfxInstance?.ended === false;
+        },
     };
 
     return container()
@@ -68,6 +71,10 @@ const CtxDialogSingleton = new SceneLocal(() => objHubolDialog().show());
 
 mxnHubol.speak = function speak (messageId: mxnHubol.MessageId, priority = 0) {
     return CtxDialogSingleton.value.objHubolDialog.speak(messageId, priority).ended;
+};
+
+mxnHubol.isSpeaking = function isSpeaking () {
+    return CtxDialogSingleton.value.objHubolDialog.isSpeaking;
 };
 
 export namespace mxnHubol {

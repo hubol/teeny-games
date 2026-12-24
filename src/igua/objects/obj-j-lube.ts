@@ -1,4 +1,5 @@
 import { Sprite } from "pixi.js";
+import { Sfx } from "../../assets/sounds";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { Rng } from "../../lib/math/rng";
@@ -23,6 +24,12 @@ export function objJLube() {
                 self.destroy();
             };
         })
+        .coro(function* () {
+            yield () => !mxnHubol.isSpeaking();
+            if (Rng.bool() || Instances(objCole)[0]?.objCole?.damage === 1) {
+                mxnHubol.speak("JlubeInfo", 1);
+            }
+        })
         .step(self => {
             const coleObj = Search.findClosest(self, Instances(objCole));
             if (!coleObj || coleObj.collidesOne(Instances(objMissile))) {
@@ -31,6 +38,7 @@ export function objJLube() {
 
             self.moveTowards(coleObj, Rng.float());
             if (self.collides(coleObj)) {
+                self.play(Sfx.PowerUp.rate(0.9, 1.1));
                 coleObj.objCole.damage += 1;
                 objSpriteShattered(self.texture, -0.5)
                     .at(self)

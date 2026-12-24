@@ -8,7 +8,7 @@ import { scnMain } from "./scn-main";
 
 export function scnEnding() {
     Lvl.Ending();
-    Jukebox.play(Mzk.Ending);
+    Jukebox.play(Mzk.Ending, 0);
     container()
         .coro(function* () {
             yield sleep(5000);
