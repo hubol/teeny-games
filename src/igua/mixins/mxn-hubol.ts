@@ -4,6 +4,7 @@ import { SoundInstance } from "../../lib/game-engine/audio/sound";
 import { Instances } from "../../lib/game-engine/instances";
 import { sleepf } from "../../lib/game-engine/routines/sleep";
 import { SceneLocal } from "../../lib/game-engine/scene-local";
+import { Integer } from "../../lib/math/number-alias-types";
 import { container } from "../../lib/pixi/container";
 import { Null } from "../../lib/types/null";
 
@@ -18,14 +19,18 @@ export function mxnHubol(obj: Sprite, agapeTx: Texture) {
         .track(mxnHubol);
 }
 
-type MessageId = keyof typeof Sfx["Dialog"];
-
 function objHubolDialog() {
     let currentSfxInstance = Null<SoundInstance>();
+    let currentPriority = -999;
 
     const api = {
-        speak(messageId: MessageId) {
+        speak(messageId: mxnHubol.MessageId, priority: Integer) {
             if (currentSfxInstance?.ended === false) {
+                if (priority <= currentPriority) {
+                    return {
+                        ended: () => true,
+                    };
+                }
                 const instance = currentSfxInstance;
                 instance.linearRamp("gain", 0, 0.1);
                 setTimeout(() => instance.stop(), 120);
@@ -34,6 +39,7 @@ function objHubolDialog() {
             const sfx = Sfx.Dialog[messageId];
             const sfxInstance = sfx.rate(0.99, 1.01).playInstance();
             currentSfxInstance = sfxInstance;
+            currentPriority = priority;
             return {
                 ended: () => sfxInstance.ended,
             };
@@ -59,6 +65,10 @@ function objHubolDialog() {
 
 const CtxDialogSingleton = new SceneLocal(() => objHubolDialog().show());
 
-mxnHubol.speak = function speak (messageId: MessageId) {
-    return CtxDialogSingleton.value.objHubolDialog.speak(messageId).ended;
+mxnHubol.speak = function speak (messageId: mxnHubol.MessageId, priority = 0) {
+    return CtxDialogSingleton.value.objHubolDialog.speak(messageId, priority).ended;
 };
+
+export namespace mxnHubol {
+    export type MessageId = keyof typeof Sfx["Dialog"];
+}

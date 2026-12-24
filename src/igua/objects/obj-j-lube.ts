@@ -2,9 +2,11 @@ import { Sprite } from "pixi.js";
 import { Tx } from "../../assets/textures";
 import { Instances } from "../../lib/game-engine/instances";
 import { Rng } from "../../lib/math/rng";
+import { mxnHubol } from "../mixins/mxn-hubol";
 import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { Search } from "../utils/search";
 import { objCole } from "./obj-cole";
+import { objMissile } from "./obj-missile";
 import { objSpriteShattered } from "./obj-sprite-shattered";
 
 export function objJLube() {
@@ -13,6 +15,7 @@ export function objJLube() {
         .mixin(mxnMissileTarget)
         .coro(function* (self) {
             self.mxnMissileTarget.takeDamage = () => {
+                mxnHubol.speak(Rng.choose("JlubeWarn0", "JlubeWarn1"), 2);
                 objSpriteShattered(self.texture)
                     .at(self)
                     .pivoted(self.pivot)
@@ -22,7 +25,7 @@ export function objJLube() {
         })
         .step(self => {
             const coleObj = Search.findClosest(self, Instances(objCole));
-            if (!coleObj) {
+            if (!coleObj || coleObj.collidesOne(Instances(objMissile))) {
                 return;
             }
 

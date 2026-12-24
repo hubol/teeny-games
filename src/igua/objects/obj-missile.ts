@@ -30,5 +30,6 @@ export function objMissile(damage: Integer) {
             if (distance(self, centerPosition) > 900) {
                 self.destroy();
             }
-        });
+        })
+        .track(objMissile);
 }

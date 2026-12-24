@@ -86,6 +86,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                 }
 
                 if (isHoldingHubol) {
+                    mxnHubol.speak("ThankYou", 99);
                     isHoldingHubol = false;
                     objHubol()
                         .at(obj)
@@ -102,6 +103,9 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
         .coro(function* (self) {
             const startingPosition = self.vcpy();
 
+            const approachSpeed = 1 + (level - 1) / 5;
+            const retreatSpeed = approachSpeed * 1.1;
+
             yield sleep(200);
             self.scale.y = 1;
 
@@ -114,7 +118,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                     }
 
                     if (isHoldingHubol) {
-                        self.moveTowards(startingPosition, Rng.float());
+                        self.moveTowards(startingPosition, Rng.float(retreatSpeed));
                         if (vequals(self, startingPosition)) {
                             self.destroy();
                             // TODO ?
@@ -127,8 +131,9 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                         return;
                     }
 
-                    self.moveTowards(hubolObj, Rng.float());
+                    self.moveTowards(hubolObj, Rng.float(approachSpeed));
                     if (vequals(self, hubolObj)) {
+                        mxnHubol.speak("KidnapStart", 100);
                         isHoldingHubol = true;
                         hubolObj.destroy();
                     }

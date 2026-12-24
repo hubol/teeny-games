@@ -15,6 +15,11 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       "dialog/more whores 3.ogg",
       "dialog/remember.ogg",
       "dialog/thank you.ogg",
+      "dialog/vamp 0.ogg",
+      "dialog/vamp 1.ogg",
+      "dialog/vamp 2.ogg",
+      "dialog/vamp 3.ogg",
+      "dialog/vamp 4.ogg",
       "placeholder.ogg",
     ].map(sfx),
   );
@@ -32,8 +37,13 @@ async function sfxs<T>(sfx: (ogg: string) => Promise<T>) {
       MoreWhores3: sounds[9],
       Remember: sounds[10],
       ThankYou: sounds[11],
+      Vamp0: sounds[12],
+      Vamp1: sounds[13],
+      Vamp2: sounds[14],
+      Vamp3: sounds[15],
+      Vamp4: sounds[16],
     },
-    Placeholder: sounds[12],
+    Placeholder: sounds[17],
   };
 }
 
