@@ -9,6 +9,18 @@ import { Tx } from "../../../assets/textures";
 const { createEntity: e, createDecal: d, applyLevel, createDecalGroup: dg } = OgmoFactory;
 
 export const Lvl = {
+  Ending: (): LvlType.Ending => {
+    applyLevel({ width: 640, height: 440, backgroundTint: 0x408000 });
+    return {
+      Ending: d(Tx.Ending, { x: 320, y: 220, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube: d(Tx.JLube, { x: 565, y: 151, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube_1: d(Tx.JLube, { x: 612, y: 176, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube_2: d(Tx.JLube, { x: 609, y: 80, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube_3: d(Tx.JLube, { x: 653, y: 131, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube_4: d(Tx.JLube, { x: 562, y: 29, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+      JLube_5: d(Tx.JLube, { x: 635, y: -9, scaleX: 1, scaleY: 1, rotation: 0, originX: 0.5, originY: 0.5, tint: 0xffffff }, "BackDecals"),
+    };
+  },
   Main: (): LvlType.Main => {
     applyLevel({ width: 640, height: 440, backgroundTint: 0x97c165 });
     return { Marker: e(r["Marker"], { x: 284, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"), ColeMarker: e(r["Marker"], { x: 356, y: 220, values: { name: "ColeMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"), Marker_1: e(r["Marker"], { x: 320, y: 220, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities") };
@@ -32,6 +44,15 @@ export const Lvl = {
 };
 
 export namespace LvlType {
+  export type Ending = {
+    Ending: Sprite;
+    JLube: Sprite;
+    JLube_1: Sprite;
+    JLube_2: Sprite;
+    JLube_3: Sprite;
+    JLube_4: Sprite;
+    JLube_5: Sprite;
+  };
   export type Main = {
     Marker: ReturnType<(typeof r)["Marker"]>;
     ColeMarker: ReturnType<(typeof r)["Marker"]>;

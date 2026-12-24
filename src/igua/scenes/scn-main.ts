@@ -1,18 +1,25 @@
+import { DisplayObject } from "pixi.js";
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
+import { Mzk } from "../../assets/music";
+import { Instances } from "../../lib/game-engine/instances";
+import { holdf } from "../../lib/game-engine/routines/hold";
 import { sleep } from "../../lib/game-engine/routines/sleep";
 import { Integer } from "../../lib/math/number-alias-types";
 import { Rng } from "../../lib/math/rng";
 import { container } from "../../lib/pixi/container";
+import { Jukebox } from "../core/igua-audio";
 import { renderer } from "../current-pixi-renderer";
-import { scene } from "../globals";
+import { scene, sceneStack } from "../globals";
 import { mxnHubol } from "../mixins/mxn-hubol";
 import { objCole } from "../objects/obj-cole";
 import { objHubol } from "../objects/obj-hubol";
 import { objJLube } from "../objects/obj-j-lube";
 import { objWhore, WhoreVariant } from "../objects/obj-whore";
 import { Search } from "../utils/search";
+import { scnEnding } from "./scn-ending";
 
 export function scnMain() {
+    Jukebox.warm(Mzk.Ending);
     const lvl = Lvl.Main();
 
     objCole()
@@ -79,6 +86,14 @@ export function scnMain() {
 
                 yield sleep(sleepMs);
             }
+        })
+        .show();
+
+    container()
+        .coro(function* () {
+            const filter = (obj: DisplayObject) => obj.visible;
+            yield holdf(() => Instances(mxnHubol, filter).length === 0, 3);
+            sceneStack.replace(scnEnding, { useGameplay: false });
         })
         .show();
 }

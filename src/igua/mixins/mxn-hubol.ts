@@ -60,7 +60,8 @@ function objHubolDialog() {
                 }
                 yield sleepf(8);
             }
-        });
+        })
+        .on("destroyed", () => currentSfxInstance?.stop());
 }
 
 const CtxDialogSingleton = new SceneLocal(() => objHubolDialog().show());
