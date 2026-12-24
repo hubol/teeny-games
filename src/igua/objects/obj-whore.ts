@@ -35,12 +35,12 @@ export namespace WhoreVariant {
     export type Id = keyof typeof manifest;
 }
 
-export function objWhore(id: WhoreVariant.Id) {
+export function objWhore(id: WhoreVariant.Id, level: Integer) {
     const variant = WhoreVariant.manifest[id];
     const [txDefault, txInjured] = variant.txs;
 
     const damageSourceObjs = new WeakSet<DisplayObject>();
-    let health = variant.health;
+    let health = variant.health * level;
     let isHoldingHubol = false;
 
     const recoilSpeed = vnew();

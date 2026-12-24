@@ -37,13 +37,13 @@ export function scnMain() {
                     .scale(renderer.width / 2, renderer.height / 2)
                     .add(renderer.width / 2, renderer.height / 2);
 
-                if (spawn === "j_lube") {
+                if (spawn.kind === "j_lube") {
                     objJLube()
                         .at(v)
                         .show(scene.gameplayStage);
                 }
                 else {
-                    objWhore(spawn)
+                    objWhore(spawn.id, spawn.level)
                         .at(v)
                         .show(scene.gameplayStage);
                 }
@@ -59,7 +59,7 @@ function* createSpawnCommandGenerator(): Generator<SpawnCommand> {
 
     function getSpawn(): Spawn {
         const next = variantIdGenerator.next();
-        return next.done ? "common" : next.value;
+        return next.done ? { kind: "whore", id: "common", level: 1 } : next.value;
     }
 
     for (let sleepMs = 2000; sleepMs >= 400; sleepMs -= 66) {
@@ -73,18 +73,33 @@ function* createSpawnCommandGenerator(): Generator<SpawnCommand> {
 function* createSpawnGeneartor(): Generator<Spawn> {
     for (let i = 0;; i++) {
         if (i % 20 === 4) {
-            yield "j_lube";
+            yield { kind: "j_lube" };
         }
+
+        const level = 1 + Math.floor(i / 30);
+
         if (i % 16 === 15) {
-            yield "big";
+            yield { kind: "whore", id: "big", level };
         }
-        yield "common";
+        yield { kind: "whore", id: "common", level };
     }
 }
 
-type Spawn = WhoreVariant.Id | "j_lube";
+type Spawn = Spawn.Whore | Spawn.JLube;
 
 interface SpawnCommand {
     sleepMs: Integer;
     spawn: Spawn;
+}
+
+namespace Spawn {
+    export interface Whore {
+        kind: "whore";
+        id: WhoreVariant.Id;
+        level: Integer;
+    }
+
+    export interface JLube {
+        kind: "j_lube";
+    }
 }
