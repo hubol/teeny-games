@@ -1,5 +1,6 @@
 import { Lvl } from "../../assets/generated/levels/generated-level-data";
 import { Mzk } from "../../assets/music";
+import { sleep } from "../../lib/game-engine/routines/sleep";
 import { container } from "../../lib/pixi/container";
 import { Jukebox } from "../core/igua-audio";
 import { Mouse, sceneStack } from "../globals";
@@ -10,6 +11,7 @@ export function scnEnding() {
     Jukebox.play(Mzk.Ending);
     container()
         .coro(function* () {
+            yield sleep(5000);
             yield () => !Mouse.isDown;
             yield () => Mouse.isDown;
             sceneStack.replace(scnMain, { useGameplay: false });

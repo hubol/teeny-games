@@ -19,7 +19,7 @@ import { Search } from "../utils/search";
 import { scnEnding } from "./scn-ending";
 
 export function scnMain() {
-    Jukebox.warm(Mzk.Ending);
+    Jukebox.play(Mzk.Santa).warm(Mzk.Ending);
     const lvl = Lvl.Main();
 
     objCole()
