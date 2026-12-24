@@ -19,7 +19,7 @@ import { Search } from "../utils/search";
 import { scnEnding } from "./scn-ending";
 
 export function scnMain() {
-    Jukebox.play(Mzk.Santa).warm(Mzk.Ending);
+    Jukebox.play(Mzk.Santa, 0).warm(Mzk.Ending);
     const lvl = Lvl.Main();
 
     objCole()
@@ -31,6 +31,8 @@ export function scnMain() {
 
     container()
         .coro(function* () {
+            let isIntroDialogCompleted = false;
+
             yield sleep(1000);
             yield mxnHubol.speak("Intro", 10);
 
@@ -40,6 +42,7 @@ export function scnMain() {
                     yield mxnHubol.speak("HereTheyCome", 10);
                     yield sleep(1000);
                     yield mxnHubol.speak("Remember", 10);
+                    isIntroDialogCompleted = true;
 
                     while (true) {
                         const messageIds = Rng.shuffle(
@@ -74,7 +77,7 @@ export function scnMain() {
                         .show(scene.gameplayStage);
                 }
                 else {
-                    if (Rng.float() < 0.05) {
+                    if (Rng.float() < 0.05 && isIntroDialogCompleted) {
                         mxnHubol.speak(Rng.choose("MoreWhores0", "MoreWhores1", "MoreWhores2", "MoreWhores3"));
                     }
                     objWhore(spawn.id, spawn.level)

@@ -7,6 +7,7 @@ import { mxnHubol } from "../mixins/mxn-hubol";
 import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { Search } from "../utils/search";
 import { objCole } from "./obj-cole";
+import { objDefeatStingInstance } from "./obj-defeat-sting";
 import { objMissile } from "./obj-missile";
 import { objSpriteShattered } from "./obj-sprite-shattered";
 
@@ -17,6 +18,7 @@ export function objJLube() {
         .coro(function* (self) {
             self.mxnMissileTarget.takeDamage = () => {
                 mxnHubol.speak(Rng.choose("JlubeWarn0", "JlubeWarn1"), 2);
+                objDefeatStingInstance.request(self.vcpy());
                 objSpriteShattered(self.texture)
                     .at(self)
                     .pivoted(self.pivot)

@@ -12,6 +12,7 @@ import { mxnFxFlip } from "../mixins/mxn-fx-flip";
 import { mxnHubol } from "../mixins/mxn-hubol";
 import { mxnMissileTarget } from "../mixins/mxn-missile-target";
 import { Search } from "../utils/search";
+import { objDefeatStingInstance } from "./obj-defeat-sting";
 import { objHubol } from "./obj-hubol";
 import { objSpriteShattered } from "./obj-sprite-shattered";
 
@@ -96,6 +97,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                         .show(obj.parent);
                 }
 
+                objDefeatStingInstance.request(obj.vcpy());
                 objSpriteShattered(txDefault)
                     .at(obj)
                     .pivoted(txDefault.width / 2, txDefault.height)
