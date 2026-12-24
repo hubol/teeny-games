@@ -38,13 +38,16 @@ export namespace WhoreVariant {
     export type Id = keyof typeof manifest;
 }
 
-export function objWhore(id: WhoreVariant.Id, level: Integer) {
+const v = vnew();
+
+export function objWhore(id: WhoreVariant.Id, level: Integer, safeObj: DisplayObject) {
     const variant = WhoreVariant.manifest[id];
     const [txDefault, txInjured] = variant.txs;
 
     const damageSourceObjs = new WeakSet<DisplayObject>();
     let health = variant.health * level;
     let isHoldingHubol = false;
+    const hubolStartPosition = vnew();
 
     const recoilSpeed = vnew();
 
@@ -92,7 +95,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                 if (isHoldingHubol) {
                     mxnHubol.speak("ThankYou", 99);
                     isHoldingHubol = false;
-                    objHubol()
+                    objHubol(hubolStartPosition)
                         .at(obj)
                         .show(obj.parent);
                 }
@@ -123,8 +126,9 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                     }
 
                     if (isHoldingHubol) {
-                        self.moveTowards(startingPosition, Rng.float(retreatSpeed));
-                        if (vequals(self, startingPosition)) {
+                        v.at(self).add(-320, -220).normalize().scale(Rng.float(retreatSpeed));
+                        self.add(v);
+                        if (!self.collides(safeObj)) {
                             self.destroy();
                             // TODO ?
                         }
@@ -139,6 +143,7 @@ export function objWhore(id: WhoreVariant.Id, level: Integer) {
                     self.moveTowards(hubolObj, Rng.float(approachSpeed));
                     if (vequals(self, hubolObj)) {
                         mxnHubol.speak("KidnapStart", 100);
+                        hubolStartPosition.at(hubolObj);
                         isHoldingHubol = true;
                         hubolObj.destroy();
                     }

@@ -27,7 +27,7 @@ export function scnMain() {
         .show(scene.gameplayStage);
 
     Search.findMarkers(0xffff00)
-        .forEach(position => objHubol().at(position).show(scene.gameplayStage));
+        .forEach(position => objHubol(position).at(position).show(scene.gameplayStage));
 
     container()
         .coro(function* () {
@@ -80,7 +80,7 @@ export function scnMain() {
                     if (Rng.float() < 0.05 && isIntroDialogCompleted) {
                         mxnHubol.speak(Rng.choose("MoreWhores0", "MoreWhores1", "MoreWhores2", "MoreWhores3"));
                     }
-                    objWhore(spawn.id, spawn.level)
+                    objWhore(spawn.id, spawn.level, lvl.SafeRegion)
                         .at(v)
                         .show(scene.gameplayStage);
                 }

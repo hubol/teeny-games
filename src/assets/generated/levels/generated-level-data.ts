@@ -23,7 +23,12 @@ export const Lvl = {
   },
   Main: (): LvlType.Main => {
     applyLevel({ width: 640, height: 440, backgroundTint: 0x97c165 });
-    return { Marker: e(r["Marker"], { x: 284, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"), ColeMarker: e(r["Marker"], { x: 356, y: 220, values: { name: "ColeMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"), Marker_1: e(r["Marker"], { x: 320, y: 220, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities") };
+    return {
+      SafeRegion: e(r["Region"], { x: 0, y: 0, width: 640, height: 440, values: { name: "SafeRegion", depth: 0 }, tint: 0x00ff00 }, "RegionEntities"),
+      Marker: e(r["Marker"], { x: 284, y: 220, values: { name: "", depth: 0 }, tint: 0xffff00 }, "MarkerEntities"),
+      ColeMarker: e(r["Marker"], { x: 356, y: 220, values: { name: "ColeMarker", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
+      Marker_1: e(r["Marker"], { x: 320, y: 220, values: { name: "", depth: 0 }, tint: 0x00ff00 }, "MarkerEntities"),
+    };
   },
   Placeholder: (): LvlType.Placeholder => {
     applyLevel({ width: 500, height: 280, backgroundTint: 0x408000 });
@@ -54,6 +59,7 @@ export namespace LvlType {
     JLube_5: Sprite;
   };
   export type Main = {
+    SafeRegion: ReturnType<(typeof r)["Region"]>;
     Marker: ReturnType<(typeof r)["Marker"]>;
     ColeMarker: ReturnType<(typeof r)["Marker"]>;
     Marker_1: ReturnType<(typeof r)["Marker"]>;
